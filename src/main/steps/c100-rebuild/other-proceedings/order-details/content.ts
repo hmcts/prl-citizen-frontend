@@ -11,7 +11,12 @@ import {
 import { TranslationFn } from '../../../../app/controller/GetController';
 import { FormContent, FormInput, GenerateDynamicFormFields } from '../../../../app/form/Form';
 import { covertToDateObject } from '../../../../app/form/parser';
-import { areDateFieldsFilledIn, isDateInputInvalid, isFutureDate } from '../../../../app/form/validation';
+import {
+  areDateFieldsFilledIn,
+  isDateInputInvalid,
+  isFieldFilledIn,
+  isFutureDate,
+} from '../../../../app/form/validation';
 export * from './routeGuard';
 
 // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
@@ -65,6 +70,9 @@ export const en = () => ({
       incompleteYear: 'Order end date must include a year',
       invalidDateInFuture: 'Order end date must be in the past',
     },
+    orderCopy: {
+      required: 'Select yes if you have a copy of the order, or no if you do not',
+    },
   },
 });
 
@@ -117,6 +125,9 @@ export const cy = () => ({
       incompleteYear: 'Rhaid i ddyddiad dod i ben y gorchymyn gynnwys blwyddyn',
       invalidDateInFuture: 'Rhaid i ddyddiad dod i ben y gorchymyn fod yn y gorffennol',
     },
+    orderCopy: {
+      required: 'Select yes if you have a copy of the order, or no if you do not',
+    },
   },
 });
 
@@ -158,11 +169,13 @@ export const generateFormFields = (
       ...errors.en,
       [`orderDate-${count}`]: en().errors.orderDate,
       [`orderEndDate-${count}`]: en().errors.orderEndDate,
+      [`orderCopy-${count}`]: en().errors.orderCopy,
     };
     errors.cy = {
       ...errors.cy,
       [`orderDate-${count}`]: cy().errors.orderDate,
       [`orderEndDate-${count}`]: cy().errors.orderEndDate,
+      [`orderCopy-${count}`]: cy().errors.orderCopy,
     };
   }
 
@@ -401,6 +414,9 @@ const createFormFileds = (
             value: YesNoEmpty.NO,
           },
         ],
+        validator: value => {
+          return isFieldFilledIn(value as string) ?? '';
+        },
       },
     },
   };
