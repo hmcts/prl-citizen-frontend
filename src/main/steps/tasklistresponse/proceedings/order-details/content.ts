@@ -10,7 +10,12 @@ import {
 import { TranslationFn } from '../../../../app/controller/GetController';
 import { FormContent, FormInput, GenerateDynamicFormFields } from '../../../../app/form/Form';
 import { covertToDateObject } from '../../../../app/form/parser';
-import { areDateFieldsFilledIn, isDateInputInvalid, isFutureDate } from '../../../../app/form/validation';
+import {
+  areDateFieldsFilledIn,
+  isDateInputInvalid,
+  isFutureDate,
+  isValidOption,
+} from '../../../../app/form/validation';
 export * from './routeGuard';
 
 // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
@@ -393,6 +398,9 @@ const createFormFileds = (
             value: YesNoEmpty.NO,
           },
         ],
+        validator: value => {
+          return isValidOption(value as string) ?? '';
+        },
       },
     },
   };
