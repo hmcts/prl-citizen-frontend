@@ -39,13 +39,11 @@ export class OidcCallbackGuard {
         throw new Error('Redis is unavailable');
       }
 
-      logger.info('About to get clientID');
       const clientId: string = config.get('services.idam.clientID');
       const hash = createHash('sha256')
         .update(JSON.stringify([clientId, code]))
         .digest('hex');
       const key = `${config.get('session.redis.keyPrefix')}oidc:callback:${hash}`;
-      logger.info('About to claim code');
       const isDuplicateCode = await this.claimCodeAndCheckForDuplicate(client, key);
       if (isDuplicateCode) {
         logger.info('Duplicate OIDC callback ignored', { codeHash: hash, userAgent: req.get('User-Agent') });
