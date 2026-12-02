@@ -31,6 +31,7 @@ export const mockRequest: any = ({
       },
       logger: {
         info: jest.fn(),
+        warn: jest.fn(),
         error: jest.fn(),
       },
     },

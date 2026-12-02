@@ -3,6 +3,8 @@ import axios from 'axios';
 import { mockRequest } from '../../../../../test/unit/utils/mockRequest';
 import { mockResponse } from '../../../../../test/unit/utils/mockResponse';
 import { FieldPrefix } from '../../../../app/case/case';
+import { applyParms } from '../../../common/url-parser';
+import { OTHER_PROCEEDINGS_DOCUMENT_UPLOAD } from '../../../urls';
 
 import EmergencyDocumentUpload from './getController';
 
@@ -53,7 +55,7 @@ describe('DocumentUpload Get Controller', () => {
     const language = 'en';
     const req = mockRequest({});
     req.files = { documents: { name: 'test.rtf', data: '', mimetype: 'text' } };
-    req.session.userCase = ORDER_DETAILS;
+    req.session.userCase = structuredClone(ORDER_DETAILS);
     req.params = {
       orderType: 'otherOrder',
       orderId: '1',
@@ -62,20 +64,13 @@ describe('DocumentUpload Get Controller', () => {
 
     const res = mockResponse();
     req.session.lang = language;
+    req.originalUrl = applyParms(OTHER_PROCEEDINGS_DOCUMENT_UPLOAD, req.params);
 
-    mockedAxios.post.mockImplementation(url => {
-      switch (url) {
-        case 'http://rpe-service-auth-provider-aat.service.core-compute-aat.internal/testing-support/lease':
-          return Promise.resolve({ data: 'Test S2S Token' });
-        case '/c9f56483-6e2d-43ce-9de8-72661755b87c/delete':
-          return Promise.resolve();
-        default:
-          return Promise.reject(new Error('not found'));
-      }
-    });
+    mockedAxios.delete.mockResolvedValue(undefined);
 
     await controller.get(req, res);
 
+    expect(mockedAxios.delete).toHaveBeenCalledWith(`/${req.params.removeId}/delete`);
     expect(res.redirect).not.toHaveBeenCalledWith('error');
   });
 
