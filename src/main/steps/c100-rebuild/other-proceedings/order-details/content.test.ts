@@ -59,6 +59,9 @@ const en = {
       incompleteYear: 'Order end date must include a year',
       invalidDateInFuture: 'Order end date must be in the past',
     },
+    orderCopy: {
+      required: 'Select yes if you have a copy of the order, or no if you do not',
+    },
   },
 };
 
@@ -110,6 +113,9 @@ const cy = {
       incompleteMonth: 'Rhaid i ddyddiad dod i ben y gorchymyn gynnwys mis',
       incompleteYear: 'Rhaid i ddyddiad dod i ben y gorchymyn gynnwys blwyddyn',
       invalidDateInFuture: 'Rhaid i ddyddiad dod i ben y gorchymyn fod yn y gorffennol',
+    },
+    orderCopy: {
+      required: 'Select yes if you have a copy of the order, or no if you do not',
     },
   },
 };
