@@ -8,6 +8,7 @@ import { getRedirectUrl, getUserDetails } from '../../app/auth/user/oidc';
 import { AppRequest, UserDetails } from '../../app/controller/AppRequest';
 import { CALLBACK_URL, DASHBOARD_URL, SIGN_IN_URL } from '../../steps/urls';
 import { CSRFToken } from '../csrf';
+import { Nunjucks } from '../nunjucks';
 
 import { OidcCallbackGuard } from './callback-guard';
 
@@ -40,13 +41,19 @@ describe('OIDC callback protection', () => {
     const store = new session.MemoryStore();
     const afterGuard = jest.fn((_req: Request, _res: Response, next: NextFunction) => next());
     app.locals.redisClient = { ready: true, set: redisSet };
-    app.locals.developmentMode = true;
+    app.locals.developmentMode = false;
     app.locals.errorHandler = (handler: RequestHandler): RequestHandler => {
       return (req, res, next) => {
         Promise.resolve(handler(req, res, next)).catch(next);
       };
     };
+    app.use((req, _res, next) => {
+      req['locals'] = { logger };
+      next();
+    });
     new OidcCallbackGuard().enableFor(app);
+    new Nunjucks().enableFor(app);
+    app.locals.developmentMode = true;
     app.use(afterGuard);
     app.use(
       session({
@@ -298,7 +305,8 @@ describe('OIDC callback protection', () => {
       const response = await request(app).get(CALLBACK_URL).query({ code: 'unconfirmed-code' }).expect(503);
       expect(response.headers['set-cookie']).toBeUndefined();
       expect(response.headers['cache-control']).toBe('no-store');
-      expect(response.text).toContain(`href="${SIGN_IN_URL}"`);
+      expect(response.text).toContain('Sorry, there is a problem with the online Private Law service');
+      expect(response.text).not.toContain('unconfirmed-code');
       expect(afterGuard).not.toHaveBeenCalled();
       expect(mockedGetUserDetails).not.toHaveBeenCalled();
       expect(logger.info).not.toHaveBeenCalledWith('Duplicate OIDC callback ignored', expect.anything());
@@ -314,10 +322,18 @@ describe('OIDC callback protection', () => {
     const handler = register.mock.calls[0][1] as RequestHandler;
     const req = {
       query: { code: 'slow-redis' },
+      originalUrl: CALLBACK_URL,
+      path: CALLBACK_URL,
+      locals: { logger },
       get: () => browserUserAgent,
       app: { locals: { redisClient: { ready: true, set: redisSet } } },
     };
-    const res = { set: jest.fn().mockReturnThis(), status: jest.fn().mockReturnThis(), send: jest.fn() };
+    const res = {
+      locals: {},
+      set: jest.fn().mockReturnThis(),
+      status: jest.fn().mockReturnThis(),
+      render: jest.fn(),
+    };
     const next = jest.fn();
     const pending = handler(req as unknown as Request, res as unknown as Response, next);
     await jest.advanceTimersByTimeAsync(5001);
@@ -325,6 +341,10 @@ describe('OIDC callback protection', () => {
     reply!(null, 'OK');
 
     expect(res.status).toHaveBeenCalledWith(503);
+    expect(res.render).toHaveBeenCalledWith(
+      'error/error',
+      expect.objectContaining({ title: 'Sorry, there is a problem with the online Private Law service' })
+    );
     expect(next).not.toHaveBeenCalled();
   });
 

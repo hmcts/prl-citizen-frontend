@@ -5,9 +5,12 @@ import config from 'config';
 import { Application, RequestHandler } from 'express';
 import { RedisClient } from 'redis';
 
+import { AppRequest } from '../../app/controller/AppRequest';
+import { ErrorController, HTTPError } from '../../steps/error/error.controller';
 import { CALLBACK_URL, SIGN_IN_URL } from '../../steps/urls';
 
 const logger = Logger.getLogger('oidc-callback');
+const errorController = new ErrorController();
 const previewUserAgents = /facebookexternalhit|facebot|twitterbot/i;
 // Keep claims well beyond short-lived authorisation codes and the 30-second token exchange.
 const codeClaimTtlSeconds = 24 * 60 * 60;
@@ -52,8 +55,11 @@ export class OidcCallbackGuard {
       }
     } catch {
       // Do not log the callback URL, code, Redis credentials or a raw error object.
-      logger.error('OIDC callback stopped: Redis could not confirm the code claim');
-      res.status(503).send(`Unable to sign in at the moment. <a href="${SIGN_IN_URL}">Try signing in again</a>.`);
+      errorController.internalServerError(
+        new HTTPError('OIDC callback stopped: Redis could not confirm the code claim', 503),
+        req as AppRequest,
+        res
+      );
       return;
     }
 
