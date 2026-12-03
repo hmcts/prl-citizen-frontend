@@ -1,8 +1,14 @@
 import languageAssertions from '../../../../../test/unit/utils/languageAssertions';
-import { ProceedingsOrderTypes } from '../../../../app/case/definition';
+import { ProceedingsOrderTypes, YesNoEmpty } from '../../../../app/case/definition';
 import { FormContent, FormFields, FormOptions, LanguageLookup } from '../../../../app/form/Form';
 //import { atLeastOneFieldIsChecked, isFieldFilledIn } from '../../../../app/form/validation';
-import { Validator, areDateFieldsFilledIn, isDateInputInvalid, isFutureDate } from '../../../../app/form/validation';
+import {
+  Validator,
+  areDateFieldsFilledIn,
+  isDateInputInvalid,
+  isFieldFilledIn,
+  isFutureDate,
+} from '../../../../app/form/validation';
 import { CommonContent, generatePageContent } from '../../../common/common.content';
 
 import { generateContent, generateFormFields, getOrderSessionDataShape } from './content';
@@ -115,6 +121,7 @@ const cy = {
 };
 /* eslint-disable @typescript-eslint/ban-types */
 describe('other proceedings > order-details > content', () => {
+  const { isFieldFilledIn: realIsFieldFilledIn } = jest.requireActual('../../../../app/form/validation');
   const commonContent = {
     language: 'en',
     additionalData: {
@@ -310,5 +317,21 @@ describe('other proceedings > order-details > content', () => {
     expect(
       (form?.onlyContinue?.text as LanguageLookup)(generatePageContent({ language: 'en' }) as Record<string, never>)
     ).toBe('Continue');
+  });
+
+  test('should validate orderCopy values Yes, No and undefined', () => {
+    const { fieldset1: fieldset } = fields as Record<string, FormFields>;
+    const orderCopy = fieldset.subFields['orderCopy-1'] as FormOptions;
+
+    (isFieldFilledIn as jest.Mock).mockImplementation(realIsFieldFilledIn);
+    (isFieldFilledIn as jest.Mock).mockClear();
+
+    expect((orderCopy.validator as Validator)(YesNoEmpty.YES)).toBe('');
+    expect((orderCopy.validator as Validator)(YesNoEmpty.NO)).toBe('');
+    expect((orderCopy.validator as Validator)(undefined)).toBe('required');
+
+    expect(isFieldFilledIn).toHaveBeenNthCalledWith(1, YesNoEmpty.YES);
+    expect(isFieldFilledIn).toHaveBeenNthCalledWith(2, YesNoEmpty.NO);
+    expect(isFieldFilledIn).toHaveBeenNthCalledWith(3, undefined);
   });
 });
