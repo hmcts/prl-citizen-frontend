@@ -66,7 +66,36 @@ export class OidcMiddleware {
       CALLBACK_URL,
       errorHandler(async (req, res) => {
         if (typeof req.query.code === 'string') {
-          req.session.user = await getUserDetails(`${protocol}${res.locals.host}${port}`, req.query.code, CALLBACK_URL);
+          try {
+            req.session.user = await getUserDetails(
+              `${protocol}${res.locals.host}${port}`,
+              req.query.code,
+              CALLBACK_URL
+            );
+          } catch (error) {
+            // Axios errors can contain client secrets and tokens; log only the status.
+            logger.error('OIDC token exchange failed; a new sign-in is required', {
+              status: error.response?.status,
+            });
+            const cookiePath = req.session.cookie.path || '/';
+            await new Promise<void>(resolve => {
+              // Redis can also be unavailable during cleanup. Still expire the browser cookie.
+              const timer = setTimeout(resolve, 5000);
+              req.session.destroy(destroyError => {
+                clearTimeout(timer);
+                if (destroyError) {
+                  logger.error('Unable to remove the session after an OIDC token exchange failure');
+                }
+                resolve();
+              });
+            });
+            res.clearCookie('prl-citizen-frontend-session', { path: cookiePath });
+            if (cookiePath !== '/') {
+              res.clearCookie('prl-citizen-frontend-session', { path: '/' });
+            }
+            res.redirect(SIGN_IN_URL);
+            return;
+          }
           RAProvider.init(req);
           logger.info(`User login successful ${req.session.user.id}`);
           if (req.session.cookie.path) {
