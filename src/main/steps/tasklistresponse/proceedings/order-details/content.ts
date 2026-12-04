@@ -10,7 +10,12 @@ import {
 import { TranslationFn } from '../../../../app/controller/GetController';
 import { FormContent, FormInput, GenerateDynamicFormFields } from '../../../../app/form/Form';
 import { covertToDateObject } from '../../../../app/form/parser';
-import { areDateFieldsFilledIn, isDateInputInvalid, isFutureDate } from '../../../../app/form/validation';
+import {
+  areDateFieldsFilledIn,
+  isDateInputInvalid,
+  isFieldFilledIn,
+  isFutureDate,
+} from '../../../../app/form/validation';
 export * from './routeGuard';
 
 // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
@@ -44,7 +49,7 @@ export const en = () => ({
   copy: 'Copy uploaded?',
   orderDateHint: 'For example, 31 3 2015',
   isCurrentOrderLabel: 'Is this a current order? (optional)',
-  copyOfOrderLabel: 'Do you have a copy of the order? (optional)',
+  copyOfOrderLabel: 'Do you have a copy of the order?',
   addOrderLabel: 'Add another order',
   onlyContinue: 'Continue',
   errors: {
@@ -61,6 +66,9 @@ export const en = () => ({
       incompleteMonth: 'Order end date must include a month',
       incompleteYear: 'Order end date must include a year',
       invalidDateInFuture: 'Order end date must be in the past',
+    },
+    orderCopy: {
+      required: 'Please complete the question “Do you have a copy of the order?”',
     },
   },
 });
@@ -94,7 +102,7 @@ export const cy = () => ({
   orderEndDateLabel: 'Ar ba ddyddiad ddaeth i ben? (dewisol)',
   orderDateHint: 'Er enghraifft, 31 3 2015',
   isCurrentOrderLabel: 'A yw hwn yn orchymyn cyfredol?',
-  copyOfOrderLabel: "Oes gennych chi gopi o'r gorchymyn? (dewisol)",
+  copyOfOrderLabel: "Oes gennych chi gopi o'r gorchymyn?",
   copy: 'Copi wedi’i lwytho?',
   addOrderLabel: 'Ychwanegu gorchymyn arall',
   onlyContinue: 'Parhau',
@@ -112,6 +120,9 @@ export const cy = () => ({
       incompleteMonth: 'Rhaid i ddyddiad dod i ben y gorchymyn gynnwys mis',
       incompleteYear: 'Rhaid i ddyddiad dod i ben y gorchymyn gynnwys blwyddyn',
       invalidDateInFuture: 'Rhaid i ddyddiad dod i ben y gorchymyn fod yn y gorffennol',
+    },
+    orderCopy: {
+      required: 'Cwblhewch y cwestiwn “A oes gennych gopi o’r gorchymyn?”',
     },
   },
 });
@@ -152,11 +163,13 @@ export const generateFormFields = (
       ...errors.en,
       [`orderDate-${count}`]: en().errors.orderDate,
       [`orderEndDate-${count}`]: en().errors.orderEndDate,
+      [`orderCopy-${count}`]: en().errors.orderCopy,
     };
     errors.cy = {
       ...errors.cy,
       [`orderDate-${count}`]: cy().errors.orderDate,
       [`orderEndDate-${count}`]: cy().errors.orderEndDate,
+      [`orderCopy-${count}`]: cy().errors.orderCopy,
     };
   }
 
@@ -393,6 +406,9 @@ const createFormFileds = (
             value: YesNoEmpty.NO,
           },
         ],
+        validator: value => {
+          return isFieldFilledIn(value as string) ?? '';
+        },
       },
     },
   };

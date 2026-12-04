@@ -1,8 +1,14 @@
 import languageAssertions from '../../../../../test/unit/utils/languageAssertions';
-import { ProceedingsOrderTypes } from '../../../../app/case/definition';
+import { ProceedingsOrderTypes, YesNoEmpty } from '../../../../app/case/definition';
 import { FormContent, FormFields, FormOptions, LanguageLookup } from '../../../../app/form/Form';
 //import { atLeastOneFieldIsChecked, isFieldFilledIn } from '../../../../app/form/validation';
-import { Validator, areDateFieldsFilledIn, isDateInputInvalid, isFutureDate } from '../../../../app/form/validation';
+import {
+  Validator,
+  areDateFieldsFilledIn,
+  isDateInputInvalid,
+  isFieldFilledIn,
+  isFutureDate,
+} from '../../../../app/form/validation';
 import { CommonContent, generatePageContent } from '../../../common/common.content';
 
 import { generateContent, generateFormFields, getOrderSessionDataShape } from './content';
@@ -38,7 +44,7 @@ const en = {
   orderEndDateLabel: 'What date did it end? (optional)',
   orderDateHint: 'For example, 31 3 2015',
   isCurrentOrderLabel: 'Is this a current order? (optional)',
-  copyOfOrderLabel: 'Do you have a copy of the order? (optional)',
+  copyOfOrderLabel: 'Do you have a copy of the order?',
   addOrderLabel: 'Add another order',
   errors: {
     orderDate: {
@@ -54,6 +60,9 @@ const en = {
       incompleteMonth: 'Order end date must include a month',
       incompleteYear: 'Order end date must include a year',
       invalidDateInFuture: 'Order end date must be in the past',
+    },
+    orderCopy: {
+      required: 'Please complete the question “Do you have a copy of the order?”',
     },
   },
 };
@@ -86,7 +95,7 @@ const cy = {
   orderEndDateLabel: 'Ar ba ddyddiad ddaeth i ben? (dewisol)',
   orderDateHint: 'Er enghraifft, 31 3 2015',
   isCurrentOrderLabel: 'A yw hwn yn orchymyn cyfredol?',
-  copyOfOrderLabel: "Oes gennych chi gopi o'r gorchymyn? (dewisol)",
+  copyOfOrderLabel: "Oes gennych chi gopi o'r gorchymyn?",
   copy: 'Copi wedi’i lwytho?',
   addOrderLabel: 'Ychwanegu gorchymyn arall',
   onlyContinue: 'Parhau',
@@ -105,10 +114,14 @@ const cy = {
       incompleteYear: 'Rhaid i ddyddiad dod i ben y gorchymyn gynnwys blwyddyn',
       invalidDateInFuture: 'Rhaid i ddyddiad dod i ben y gorchymyn fod yn y gorffennol',
     },
+    orderCopy: {
+      required: 'Cwblhewch y cwestiwn “A oes gennych gopi o’r gorchymyn?”',
+    },
   },
 };
 /* eslint-disable @typescript-eslint/ban-types */
 describe('other proceedings > order-details > content', () => {
+  const { isFieldFilledIn: realIsFieldFilledIn } = jest.requireActual('../../../../app/form/validation');
   const commonContent = {
     language: 'en',
     additionalData: {
@@ -304,5 +317,21 @@ describe('other proceedings > order-details > content', () => {
     expect(
       (form?.onlyContinue?.text as LanguageLookup)(generatePageContent({ language: 'en' }) as Record<string, never>)
     ).toBe('Continue');
+  });
+
+  test('should validate orderCopy values Yes, No and undefined', () => {
+    const { fieldset1: fieldset } = fields as Record<string, FormFields>;
+    const orderCopy = fieldset.subFields['orderCopy-1'] as FormOptions;
+
+    (isFieldFilledIn as jest.Mock).mockImplementation(realIsFieldFilledIn);
+    (isFieldFilledIn as jest.Mock).mockClear();
+
+    expect((orderCopy.validator as Validator)(YesNoEmpty.YES)).toBe('');
+    expect((orderCopy.validator as Validator)(YesNoEmpty.NO)).toBe('');
+    expect((orderCopy.validator as Validator)(undefined)).toBe('required');
+
+    expect(isFieldFilledIn).toHaveBeenNthCalledWith(1, YesNoEmpty.YES);
+    expect(isFieldFilledIn).toHaveBeenNthCalledWith(2, YesNoEmpty.NO);
+    expect(isFieldFilledIn).toHaveBeenNthCalledWith(3, undefined);
   });
 });
