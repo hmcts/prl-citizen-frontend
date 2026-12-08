@@ -47,7 +47,7 @@
     "@types/express": "5.0.6",
     "@types/express-session": "1.19.0",
     "@types/glob": "8.1.0",
-    "@types/lodash": "4.17.27",
+    "@types/lodash": "4.17.28",
     "@types/negotiator": "0.6.5",
     "@types/nunjucks": "3.2.6",
     "@types/redis": "2.8.32",
@@ -107,10 +107,10 @@
     "webpack": "5.105.3"
   },
   "devDependencies": {
-    "@babel/core": "7.29.13",
-    "@babel/eslint-parser": "7.29.13",
-    "@babel/preset-env": "7.29.14",
-    "@babel/preset-typescript": "7.29.7",
+    "@babel/core": "7.29.17",
+    "@babel/eslint-parser": "7.29.17",
+    "@babel/preset-env": "7.29.17",
+    "@babel/preset-typescript": "7.29.17",
     "@eslint/js": "10.0.1",
     "@pact-foundation/pact": "17.1.4",
     "@types/jest": "30.0.0",
