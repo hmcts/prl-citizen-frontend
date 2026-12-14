@@ -2,13 +2,6 @@
 @use '@ministryofjustice/frontend/moj/utilities/hidden';
 @import 'govuk-frontend';
 @import 'sass-mq';
-
-@mixin govuk-if-ie8 {
-  @if false {
-    @content;
-  }
-}
-
 @import './banner';
 @import './header';
 @import './cookie-banner';

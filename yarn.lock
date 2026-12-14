@@ -7426,10 +7426,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"govuk-frontend@npm:6.5.1":
-  version: 6.5.1
-  resolution: "govuk-frontend@npm:6.5.1"
-  checksum: 10c0/3654d9bf8f185923fe76a6c1da8fabfc8fee59a15ab1f3b1ed663a095a543546c570848b6cd483b66af6c11879e0b98650526627c44090a50c79f74b020f1bae
+"govuk-frontend@npm:5.0.0":
+  version: 5.0.0
+  resolution: "govuk-frontend@npm:5.0.0"
+  checksum: 10c0/c2053221f46ed9823da6e069d4d5c1a804f65c265fac49760e59b6c9f61dbe9145f98144f9fd16cf37c299b668aba58be8c1b41d713b227b96a26debfdbd048e
   languageName: node
   linkType: hard
 
@@ -10486,7 +10486,7 @@ __metadata:
     form-data: "npm:4.0.6"
     glob: "npm:14.0.6"
     globals: "npm:16.5.0"
-    govuk-frontend: "npm:6.5.1"
+    govuk-frontend: "npm:5.0.0"
     graphql: "npm:16.15.0"
     helmet: "npm:4.6.0"
     hmrc-frontend: "npm:6.117.0"
