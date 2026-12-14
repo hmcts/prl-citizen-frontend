@@ -20,6 +20,17 @@
     ]
 
   }) }}
+
+  {{ govukServiceNavigation({
+      serviceName: serviceName,
+      serviceUrl: (globals.basePath if globals.basePath) + "/",
+      navigation: [
+            {
+              href: "/logout" if isLoggedIn else "/",
+              text: signOut if isLoggedIn
+            }
+          ]
+    }) }}
 {% endblock %}
 
 {% block page_content %}

@@ -1,5 +1,6 @@
 {% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
 {% from "govuk/components/footer/macro.njk" import govukFooter %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 {% from "common/task-list/components/progress-bar/progress-bar.macro.njk" import buildProgressBar with context %}
 {% from "hmrc/components/timeout-dialog/macro.njk" import hmrcTimeoutDialog %}
 
@@ -31,6 +32,17 @@
     ]
 
   }) }}
+
+  {{ govukServiceNavigation({
+      serviceName: serviceName,
+      serviceUrl: (globals.basePath if globals.basePath) + "/",
+      navigation: [
+            {
+              href: "/logout" if isLoggedIn else "/",
+              text: signOut if isLoggedIn
+            }
+          ]
+    }) }}
 {% endblock %}
 
 {% block pageTitle %}
