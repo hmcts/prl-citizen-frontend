@@ -9,16 +9,7 @@
   {% include "../../cookie-banner/template.njk" %}
   {{ govukHeader({
     homepageUrl: "https://www.gov.uk/",
-    containerClasses: "govuk-width-container",
-    serviceName: serviceName,
-    serviceUrl: (globals.basePath if globals.basePath) + "/",
-    navigation: [
-      {
-        href: "/",
-        text: ''
-      }
-    ]
-
+    containerClasses: "govuk-width-container"
   }) }}
 
   {{ govukServiceNavigation({
@@ -26,8 +17,8 @@
       serviceUrl: (globals.basePath if globals.basePath) + "/",
       navigation: [
             {
-              href: "/logout" if isLoggedIn else "/",
-              text: signOut if isLoggedIn
+              href: "/",
+              text: ''
             }
           ]
     }) }}

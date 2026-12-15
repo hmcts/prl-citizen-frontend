@@ -308,3 +308,7 @@ li.list-style--none{
     padding: (govuk-spacing(2) - $govuk-border-width-form-element) govuk-spacing(2) (govuk-spacing(2) - $govuk-border-width-form-element - ($govuk-border-width-form-element / 2));
   }
 }
+
+.govuk-service-navigation {
+  margin-bottom: 0;
+}

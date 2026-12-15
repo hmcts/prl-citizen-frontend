@@ -12,26 +12,19 @@
 {% endblock %}
 
 {% block bodyStart %}
+  {% include "../cookie-banner/template.njk" %}
   {% include "./views/includes/script-ga_tag_manager_2.njk" %}
   {% include "./views/includes/script-dt_rum.njk" %}
 {% endblock %}
 
-{% block header %}
-  {% include "../cookie-banner/template.njk" %}
+{% block govukHeader %}
   {{ govukHeader({
     homepageUrl: "https://www.gov.uk/",
-    containerClasses: "govuk-width-container",
-    serviceName: serviceName,
-    serviceUrl: (globals.basePath if globals.basePath) + "/",
-    navigation: [
-      {
-        href: "/logout" if isLoggedIn else "/",
-        text: signOut if isLoggedIn
-      }
-    ]
-
+    containerClasses: "govuk-width-container"
   }) }}
+{% endblock %}
 
+{% block govukServiceNavigation %}
   {{ govukServiceNavigation({
     serviceName: serviceName,
     serviceUrl: (globals.basePath if globals.basePath) + "/",
@@ -55,7 +48,7 @@
   {{appName}}
 {% endblock %}
 
-{% block beforeContent %}
+{% block headerEnd %}
   {{ govukPhaseBanner({
     tag: {
       text: phase
@@ -94,7 +87,7 @@
   </div>
 {% endblock %}
 
-{% block footer %}
+{% block govukFooter %}
   {% if testingSupport %}
     {{ govukFooter({
       meta: {
