@@ -5,23 +5,17 @@
   {% include "../views/includes/script-ga_tag_manager.njk" %}
 {% endblock %}
 
-{% block header %}
-  {% include "../../cookie-banner/template.njk" %}
-  {{ govukHeader({
-    homepageUrl: "https://www.gov.uk/",
-    containerClasses: "govuk-width-container"
-  }) }}
-
+{% block govukServiceNavigation %}
   {{ govukServiceNavigation({
-      serviceName: serviceName,
-      serviceUrl: (globals.basePath if globals.basePath) + "/",
-      navigation: [
+    serviceName: serviceName,
+    serviceUrl: (globals.basePath if globals.basePath) + "/",
+    navigation: [
             {
               href: "/",
               text: ''
             }
           ]
-    }) }}
+  }) }}
 {% endblock %}
 
 {% block page_content %}

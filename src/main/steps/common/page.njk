@@ -13,12 +13,12 @@
 {% endblock %}
 
 {% block bodyStart %}
+  {% include "../cookie-banner/template.njk" %}
   {% include "./views/includes/script-ga_tag_manager_2.njk" %}
   {% include "./views/includes/script-dt_rum.njk" %}
 {% endblock %}
 
 {% block govukHeader %}
-  {% include "../cookie-banner/template.njk" %}
   {{ govukHeader({
     homepageUrl: "https://www.gov.uk/",
     containerClasses: "govuk-width-container"
