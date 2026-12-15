@@ -1,5 +1,6 @@
 {% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
 {% from "govuk/components/footer/macro.njk" import govukFooter %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 {% from "common/task-list/components/progress-bar/progress-bar.macro.njk" import buildProgressBar with context %}
 {% from "hmrc/components/timeout-dialog/macro.njk" import hmrcTimeoutDialog %}
 
@@ -12,24 +13,28 @@
 {% endblock %}
 
 {% block bodyStart %}
+  {% include "../cookie-banner/template.njk" %}
   {% include "./views/includes/script-ga_tag_manager_2.njk" %}
   {% include "./views/includes/script-dt_rum.njk" %}
 {% endblock %}
 
-{% block header %}
-  {% include "../cookie-banner/template.njk" %}
+{% block govukHeader %}
   {{ govukHeader({
     homepageUrl: "https://www.gov.uk/",
-    containerClasses: "govuk-width-container",
+    containerClasses: "govuk-width-container"
+  }) }}
+{% endblock %}
+
+{% block govukServiceNavigation %}
+  {{ govukServiceNavigation({
     serviceName: serviceName,
     serviceUrl: (globals.basePath if globals.basePath) + "/",
     navigation: [
-      {
-        href: "/logout" if isLoggedIn else "/",
-        text: signOut if isLoggedIn
-      }
-    ]
-
+          {
+            href: "/logout" if isLoggedIn else "/",
+            text: signOut if isLoggedIn
+          }
+        ]
   }) }}
 {% endblock %}
 
@@ -38,7 +43,7 @@
   {{appName}}
 {% endblock %}
 
-{% block beforeContent %}
+{% block headerEnd %}
   {{ govukPhaseBanner({
     tag: {
       text: phase
@@ -94,7 +99,7 @@
   </div>
 {% endblock %}
 
-{% block footer %}
+{% block govukFooter %}
   {% if testingSupport %}
     {{ govukFooter({
       meta: {

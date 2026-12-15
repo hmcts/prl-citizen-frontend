@@ -2,13 +2,6 @@
 @use '@ministryofjustice/frontend/moj/utilities/hidden';
 @import 'govuk-frontend';
 @import 'sass-mq';
-
-@mixin govuk-if-ie8 {
-  @if false {
-    @content;
-  }
-}
-
 @import './banner';
 @import './header';
 @import './cookie-banner';
@@ -314,4 +307,8 @@ li.list-style--none{
     // Same padding as govuk-button
     padding: (govuk-spacing(2) - $govuk-border-width-form-element) govuk-spacing(2) (govuk-spacing(2) - $govuk-border-width-form-element - ($govuk-border-width-form-element / 2));
   }
+}
+
+.govuk-service-navigation {
+  margin-bottom: 0;
 }

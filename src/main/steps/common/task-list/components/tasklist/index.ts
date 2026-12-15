@@ -41,7 +41,7 @@ const stateTagsConfig: StateTagsConfig = {
   },
   [StateTags.SUBMITTED]: {
     label: getStateTagLabel.bind(null, StateTags.SUBMITTED),
-    className: 'govuk-tag--turquoise',
+    className: 'govuk-tag--teal',
   },
   [StateTags.COMPLETED]: {
     label: getStateTagLabel.bind(null, StateTags.COMPLETED),

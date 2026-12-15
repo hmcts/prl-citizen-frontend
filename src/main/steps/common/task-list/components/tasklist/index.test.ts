@@ -356,7 +356,7 @@ describe('tasklist index', () => {
               linkText: 'Your application (PDF)',
               openInAnotherTab: true,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -520,7 +520,7 @@ describe('tasklist index', () => {
               linkText: 'Confirm or edit your contact details',
               openInAnotherTab: false,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -544,7 +544,7 @@ describe('tasklist index', () => {
               linkText: 'Keep your details private',
               openInAnotherTab: false,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -574,7 +574,7 @@ describe('tasklist index', () => {
               linkText: 'Your application (PDF)',
               openInAnotherTab: true,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -849,7 +849,7 @@ describe('tasklist index', () => {
               linkText: 'Confirm or edit your contact details',
               openInAnotherTab: false,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -873,7 +873,7 @@ describe('tasklist index', () => {
               linkText: 'Keep your details private',
               openInAnotherTab: false,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -903,7 +903,7 @@ describe('tasklist index', () => {
               linkText: 'Your application (PDF)',
               openInAnotherTab: true,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -915,7 +915,7 @@ describe('tasklist index', () => {
               linkText: 'Your application (PDF) in welsh',
               openInAnotherTab: true,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -927,7 +927,7 @@ describe('tasklist index', () => {
               linkText: 'Your allegations of harm and violence (PDF)',
               openInAnotherTab: true,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -939,7 +939,7 @@ describe('tasklist index', () => {
               linkText: 'Your allegations of harm and violence (PDF) in welsh',
               openInAnotherTab: true,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -1226,7 +1226,7 @@ describe('tasklist index', () => {
               linkText: 'Confirm or edit your contact details',
               openInAnotherTab: false,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -1250,7 +1250,7 @@ describe('tasklist index', () => {
               linkText: 'Keep your details private',
               openInAnotherTab: false,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -1280,7 +1280,7 @@ describe('tasklist index', () => {
               linkText: 'Your application (PDF)',
               openInAnotherTab: true,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -1454,7 +1454,7 @@ describe('tasklist index', () => {
               linkText: 'Confirm or edit your contact details',
               openInAnotherTab: false,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -1478,7 +1478,7 @@ describe('tasklist index', () => {
               linkText: 'Keep your details private',
               openInAnotherTab: false,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -1508,7 +1508,7 @@ describe('tasklist index', () => {
               linkText: 'Your application (PDF)',
               openInAnotherTab: true,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -1652,7 +1652,7 @@ describe('tasklist index', () => {
               linkText: 'Your application (PDF)',
               openInAnotherTab: true,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -1688,7 +1688,7 @@ describe('tasklist index', () => {
               linkText: 'Your application (PDF)',
               openInAnotherTab: true,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -1716,7 +1716,7 @@ describe('tasklist index', () => {
               href: '/applicant/documents/download/type/c100-application/en',
               openInAnotherTab: true,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
               disabled: false,
@@ -1860,7 +1860,7 @@ describe('tasklist index', () => {
               linkText: 'Confirm or edit your contact details',
               openInAnotherTab: false,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -1884,7 +1884,7 @@ describe('tasklist index', () => {
               linkText: 'Keep your details private',
               openInAnotherTab: false,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -1914,7 +1914,7 @@ describe('tasklist index', () => {
               linkText: 'Your application (PDF)',
               openInAnotherTab: true,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -2152,7 +2152,7 @@ describe('tasklist index', () => {
               linkText: 'Confirm or edit your contact details',
               openInAnotherTab: false,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -2176,7 +2176,7 @@ describe('tasklist index', () => {
               linkText: 'Keep your details private',
               openInAnotherTab: false,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },
@@ -2206,7 +2206,7 @@ describe('tasklist index', () => {
               linkText: 'Your application (PDF)',
               openInAnotherTab: true,
               stateTag: {
-                className: 'govuk-tag--turquoise',
+                className: 'govuk-tag--teal',
                 label: 'Submitted',
               },
             },

@@ -6,7 +6,7 @@
       <div class="govuk-warning-text">
         <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
         <strong class="govuk-warning-text__text">
-            <span class="govuk-warning-text__assistive">{{warning1}}</span>
+            <span class="govuk-visually-hidden">{{warning1}}</span>
             {{yourResponse}}
         </strong>
 
@@ -14,5 +14,5 @@
   {% if subTitle %}
     <p class="govuk-body-l">{{ subTitle }}</p>
   {% endif %}
- 
+
 {% endblock %}
