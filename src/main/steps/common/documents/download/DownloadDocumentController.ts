@@ -4,10 +4,23 @@ import _ from 'lodash';
 
 import { CosApiClient } from '../../../../app/case/CosApiClient';
 import { CaseWithId } from '../../../../app/case/case';
+import { PartyType } from '../../../../app/case/definition';
 import { AppRequest, UserDetails } from '../../../../app/controller/AppRequest';
 import { AnyObject } from '../../../../app/controller/PostController';
+import { getCasePartyType } from '../../../prl-cases/dashboard/utils';
 import { DocumentCategory } from '../definitions';
 import { DOCUMENT_LANGUAGE, deTransformFileName, transformFileName } from '../download/utils';
+
+type DocumentReference = {
+  document_url: string;
+  document_filename: string;
+};
+
+type DocumentAccess = {
+  found: boolean;
+  fileName?: string;
+  ownerPartyType?: PartyType;
+};
 
 @autobind
 export default class DownloadDocumentController {
@@ -83,6 +96,44 @@ export default class DownloadDocumentController {
         documentName = documentMeta.documentName;
       }
 
+      const loggedInPartyType = getCasePartyType(req.session.userCase, req.session.user.id);
+
+      if (req.params.partyType && req.params.partyType !== loggedInPartyType) {
+        req.locals.logger.warn(
+          `Blocked document download due to partyType mismatch. routePartyType=${req.params.partyType}, userPartyType=${loggedInPartyType}, caseId=${req.session.userCase?.id}`
+        );
+        res.status(403).send('Forbidden');
+        return;
+      }
+
+      const access = this.findDocumentAccess(req.session.userCase, documentId);
+
+      if (!access.found) {
+        req.locals.logger.warn(
+          `Blocked document download for unknown documentId=${documentId} on caseId=${req.session.userCase?.id}`
+        );
+        res.status(403).send('Forbidden');
+        return;
+      }
+
+      const trustedDocumentName = access.fileName ?? (documentName ? deTransformFileName(documentName) : '');
+
+      if (access.fileName) {
+        documentName = transformFileName(access.fileName);
+      }
+
+      if (
+        this.isConfidentialFileName(trustedDocumentName) &&
+        access.ownerPartyType &&
+        access.ownerPartyType !== loggedInPartyType
+      ) {
+        req.locals.logger.warn(
+          `Blocked confidential document download. documentId=${documentId}, ownerPartyType=${access.ownerPartyType}, userPartyType=${loggedInPartyType}, caseId=${req.session.userCase?.id}`
+        );
+        res.status(403).send('Forbidden');
+        return;
+      }
+
       const document = await new CosApiClient(req.session.user.accessToken, req.locals.logger).downloadDocument(
         documentId,
         req.session.user.id
@@ -107,5 +158,116 @@ export default class DownloadDocumentController {
       );
       throw new Error('Error occured, cannot download the document.');
     }
+  }
+
+  private isConfidentialFileName(name?: string): boolean {
+    return !!name && name.toLowerCase().startsWith('confidential_');
+  }
+
+  private getDocumentIdFromUrl(documentUrl?: string): string {
+    return documentUrl ? documentUrl.substring(documentUrl.lastIndexOf('/') + 1) : '';
+  }
+
+  private isDocumentReference(value: unknown): value is DocumentReference {
+    return !!value && typeof value === 'object' && 'document_url' in value && 'document_filename' in value;
+  }
+
+  private findMatchingAccess(
+    documentId: string,
+    references: unknown[],
+    ownerPartyType?: PartyType
+  ): DocumentAccess | undefined {
+    const matchedRef = references.find(
+      ref => this.isDocumentReference(ref) && this.getDocumentIdFromUrl(ref.document_url) === documentId
+    ) as DocumentReference | undefined;
+
+    return matchedRef
+      ? {
+          found: true,
+          fileName: matchedRef.document_filename,
+          ownerPartyType,
+        }
+      : undefined;
+  }
+
+  private findAccessInPartyDocuments(
+    documentId: string,
+    documents: { document?: unknown; documentWelsh?: unknown; partyType?: PartyType }[]
+  ): DocumentAccess | undefined {
+    for (const doc of documents) {
+      const access = this.findMatchingAccess(documentId, [doc.document, doc.documentWelsh], doc.partyType);
+      if (access) {
+        return access;
+      }
+    }
+
+    return undefined;
+  }
+
+  private findAccessInApplicationPacks(caseData: CaseWithId, documentId: string): DocumentAccess | undefined {
+    for (const pack of caseData.citizenApplicationPacks ?? []) {
+      const access = this.findMatchingAccess(
+        documentId,
+        [...(pack.applicantSoaPack ?? []), ...(pack.respondentSoaPack ?? []), pack.document, pack.documentWelsh],
+        pack.partyType
+      );
+
+      if (access) {
+        return access;
+      }
+    }
+
+    return undefined;
+  }
+
+  private findAccessInOrderCollection(caseData: CaseWithId, documentId: string): DocumentAccess | undefined {
+    for (const order of caseData.orderCollection ?? []) {
+      const access = this.findMatchingAccess(documentId, [order?.value?.orderDocument]);
+      if (access) {
+        return access;
+      }
+    }
+
+    return undefined;
+  }
+
+  private findAccessInDirectReferences(caseData: CaseWithId, documentId: string): DocumentAccess | undefined {
+    return this.findMatchingAccess(documentId, [
+      caseData.finalDocument,
+      caseData.finalWelshDocument,
+      caseData.c100DraftDoc,
+      caseData.c100DraftDocWelsh,
+      caseData.c1ADocument,
+      caseData.c1AWelshDocument,
+    ]);
+  }
+
+  private findDocumentAccess(caseData: CaseWithId, documentId: string): DocumentAccess {
+    if (!documentId) {
+      return { found: false };
+    }
+
+    const partyDocs = [
+      ...(caseData.applicantDocuments ?? []),
+      ...(caseData.respondentDocuments ?? []),
+      ...(caseData.citizenOtherDocuments ?? []),
+    ];
+
+    const accessChecks = [
+      () => this.findAccessInPartyDocuments(documentId, partyDocs),
+      () => this.findAccessInPartyDocuments(documentId, caseData.citizenOrders ?? []),
+      () => this.findAccessInApplicationPacks(caseData, documentId),
+      () => this.findAccessInOrderCollection(caseData, documentId),
+      () => this.findAccessInDirectReferences(caseData, documentId),
+    ];
+
+    for (const check of accessChecks) {
+      const access = check();
+      if (access) {
+        return access;
+      }
+    }
+
+    return { found: false };
   }
 }
