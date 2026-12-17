@@ -28,7 +28,7 @@ export const getEndGlobalSessionUrl = (serviceUrl: string, req: AppRequest): str
   const endSessionUrl: string = config.get('services.idam.endSessionURL');
   const postLogoutRedirectUri = encodeURIComponent(serviceUrl);
 
-  return `${endSessionUrl}?id_token_hint=${req.session.user?.accessToken}&post_logout_redirect_uri=${postLogoutRedirectUri}`;
+  return `${endSessionUrl}?id_token_hint=${req.session.user?.idToken}&post_logout_redirect_uri=${postLogoutRedirectUri}`;
 };
 
 export const getUserDetails = async (
@@ -48,6 +48,7 @@ export const getUserDetails = async (
   const jwt: IdTokenJwtPayload = jwt_decode(response.data.id_token);
   return {
     accessToken: response.data.access_token,
+    idToken: response.data.id_token,
     id: jwt.uid,
     email: jwt.sub,
     givenName: jwt.given_name,
@@ -68,6 +69,7 @@ export const getSystemUser = async (): Promise<UserDetails> => {
   const jwt: IdTokenJwtPayload = jwt_decode(response.data.id_token);
   return {
     accessToken: response.data.access_token,
+    idToken: response.data.id_token,
     id: jwt.uid,
     email: jwt.sub,
     givenName: jwt.given_name,
