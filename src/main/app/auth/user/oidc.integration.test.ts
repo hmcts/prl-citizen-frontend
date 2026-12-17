@@ -5,9 +5,7 @@ import { when } from 'jest-when';
 import jwt_decode from 'jwt-decode';
 
 import { CALLBACK_URL } from '../../../steps/urls';
-
 import { AppRequest } from '../../controller/AppRequest';
-
 import { getEndGlobalSessionUrl, getRedirectUrl, getSystemUser, getUserDetails } from './oidc';
 
 jest.mock('axios');
