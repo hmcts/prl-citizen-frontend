@@ -58,9 +58,12 @@ const en = {
   uploadFileHeading: 'Upload a file',
   uploadFileButtontext: 'Upload file',
   uploadFileText9:
-    'Give each file a name that clearly explains what it is. This will help you and the court to keep track of the documents in your case.',
-  uploadFileText10: 'Uploading multiple files from a computer',
+    "When naming your files you must include which party the document relates to, the type of document, for example 'witness statement', and the date of submission.",
+  uploadFileText10: "For example, 'PartyName Witness Statement 16.01.25'",
   uploadFileText11:
+    'This is important to make sure that you and the court can keep track of the documents in your case. If you do not use this format, the court may need to change the filenames.',
+  uploadFileText12: 'Uploading multiple files from a computer',
+  uploadFileText13:
     "To upload multiple files select the first one, then hold down the 'Ctrl' key (or 'Command' key for Apple computers) and select the other files.",
   filesAddedHeading: 'Files added',
   chooseFile: 'Choose files',
@@ -143,9 +146,12 @@ const cy: typeof en = {
   uploadFileHeading: 'Llwytho ffeil',
   uploadFileButtontext: 'Llwytho ffeil i fyny',
   uploadFileText9:
-    "Rhowch enw i bob ffeil sy'n esbonio'n glir beth ydyw. Bydd hyn yn eich helpu chi a'r llys i gadw trefn ar y dogfennau yn eich achos.",
-  uploadFileText10: 'Uwchlwytho ffeiliau o gyfrifiadur',
+    "Wrth enwi eich ffeiliau, rhaid i chi gynnwys pa barti mae'r ddogfen yn ymwneud â nhw, y math o ddogfen, er enghraifft, datganiad tyst, a'r dyddiad cyflwyno.",
+  uploadFileText10: "Er enghraifft, 'Datganiad Tyst -Enw'r Parti 16.01.25'",
   uploadFileText11:
+    "Mae hyn yn bwysig i sicrhau eich bod chi a'r llys yn gallu olrhain y dogfennau yn eich achos. --welsh further translation missing",
+  uploadFileText12: 'Uwchlwytho ffeiliau o gyfrifiadur',
+  uploadFileText13:
     "I uwchlwytho ffeiliau lluosog, dewiswch yr un cyntaf, yna daliwch y botwm 'Ctrl' (neu allwedd 'Command' ar gyfer cyfrifiaduron Apple) a dewiswch y ffeiliau eraill.",
   filesAddedHeading: "Ffeiliau wedi'u hychwanegu",
   chooseFile: 'Dewis ffeiliau',
