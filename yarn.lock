@@ -3655,10 +3655,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/nunjucks@npm:3.2.6":
-  version: 3.2.6
-  resolution: "@types/nunjucks@npm:3.2.6"
-  checksum: 10c0/bc62c5c9305c0c63a49a55c3553393fdc84d123b4831668212380077ee6646c3ba52bc49e3c651257addf3a47d775707dcefeaf5e1b76cf7f680096939894142
+"@types/nunjucks@npm:3.2.7":
+  version: 3.2.7
+  resolution: "@types/nunjucks@npm:3.2.7"
+  checksum: 10c0/95482dc54e35b45731c8f958e107334bc39c586ab96d05f51b3a6eb851b248e7373cae7208b0bdd76941ced03e96a77b93ca80904792b1768b1f993a047d6653
   languageName: node
   linkType: hard
 
@@ -10450,7 +10450,7 @@ __metadata:
     "@types/multer": "npm:2.3.0"
     "@types/negotiator": "npm:0.6.5"
     "@types/node": "npm:22.20.7"
-    "@types/nunjucks": "npm:3.2.6"
+    "@types/nunjucks": "npm:3.2.7"
     "@types/redis": "npm:2.8.32"
     "@types/require-directory": "npm:2.1.7"
     "@types/serve-favicon": "npm:2.5.7"
