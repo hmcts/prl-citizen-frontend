@@ -5,7 +5,7 @@ import { when } from 'jest-when';
 import jwt_decode from 'jwt-decode';
 
 import { CALLBACK_URL } from '../../../steps/urls';
-
+import { AppRequest } from '../../controller/AppRequest';
 import { getEndGlobalSessionUrl, getRedirectUrl, getSystemUser, getUserDetails } from './oidc';
 
 jest.mock('axios');
@@ -78,9 +78,10 @@ describe('getCaseWorkerUser', () => {
 describe('getEndGlobalSessionUrl', () => {
   test('should create a valid URL to redirect to Idam session logout', () => {
     when(config.get).calledWith('services.idam.endSessionURL').mockReturnValue('https://idam-web-public/o/endSession');
+    const req = { session: { user: { idToken: token } } } as AppRequest;
 
-    expect(getEndGlobalSessionUrl('http://localhost')).toBe(
-      'https://idam-web-public/o/endSession?post_logout_redirect_uri=http%3A%2F%2Flocalhost'
+    expect(getEndGlobalSessionUrl('http://localhost', req)).toBe(
+      `https://idam-web-public/o/endSession?id_token_hint=${token}&post_logout_redirect_uri=http%3A%2F%2Flocalhost`
     );
   });
 });
