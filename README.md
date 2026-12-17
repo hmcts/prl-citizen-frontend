@@ -39,11 +39,47 @@ The applications's home page will be available at https://localhost:3001
 
 The application can be run so it works in a local development environment that uses [CFTLib](https://github.com/hmcts/prl-cos-api/tree/master?tab=readme-ov-file#running-the-application-with-rse-cft-lib) to provide the backend services.
 
+Start Docker Desktop, then run:
+
 ```bash
 $ yarn start:cftlib
 ```
-The applications's home page will be available at https://localhost:3005
 
+This command starts Redis 7 using [docker-compose.cftlib.yml](docker-compose.cftlib.yml), waits for its health check to pass, then starts the frontend at http://localhost:3005. Redis runs locally in the `prl-citizen-redis` container.
+
+The local settings are defined in [config/cftlib.yaml](config/cftlib.yaml):
+
+| Setting | Local CFTLib | Deployed environments |
+| --- | --- | --- |
+| Redis host | `127.0.0.1` | Existing environment-specific `REDIS_HOST` |
+| Port | `6379` | `6380` |
+| TLS | Disabled | Enabled |
+| Password | Not required | Existing Redis secret |
+
+The container port is bound only to localhost. The Redis client created by `SessionStorage.getStore()` is shared by session storage and the duplicate-callback guard. This allows local testing of the same atomic code-claim operation used in deployed environments. Local keys use the `cftlib:prl-citizen-frontend:` prefix.
+
+The local Redis container is limited to 0.25 CPU and 128 MiB of memory, with container swap disabled. Redis has a 64 MiB memory limit, leaving headroom for process overhead. Its `noeviction` policy prevents sessions and callback claims from being evicted to make room for new writes. Health checks run every two seconds during startup, then every 30 seconds once healthy.
+
+To check that Redis is running:
+
+```bash
+$ docker compose -f docker-compose.cftlib.yml ps
+$ docker exec prl-citizen-redis redis-cli ping
+```
+
+The container should be healthy and the ping should return `PONG`.
+
+Ctrl+C stops the frontend and leaves Redis running for the next local session. When finished developing, stop and remove the local Redis container:
+
+```bash
+$ yarn stop:cftlib:redis
+```
+
+Docker Desktop on macOS also runs a Linux virtual machine, whose resource use is separate from the Redis container limits. Enable [Resource Saver](https://docs.docker.com/desktop/use-desktop/resource-saver/) in Docker Desktop's Resources settings so the virtual machine can stop when no containers are running. Other CFTLib containers must also be stopped before Docker can become idle.
+
+Redis persistence is disabled for local development. Restarting or removing the container clears local sessions and callback claims, so sign in again afterwards.
+
+The frontend's existing Azure CLI secret loading for its other AAT dependencies still applies. The local Redis connection requires no AAT Redis credentials or Kubernetes tunnel. Production, preview and other deployed environments retain their existing Redis connections.
 
 ### Running with Docker
 

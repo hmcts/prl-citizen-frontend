@@ -45,6 +45,8 @@ session:
   redis:
     host:
     key:
+    port: 6380
+    tls: true
   secureCookie: false
 e2e:
   userTestPassword: ''

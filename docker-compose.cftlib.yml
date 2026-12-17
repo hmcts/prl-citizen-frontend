@@ -1,0 +1,28 @@
+name: prl-citizen-cftlib
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: prl-citizen-redis
+    cpus: '0.25'
+    mem_limit: 128m
+    memswap_limit: 128m
+    ports:
+      - '127.0.0.1:6379:6379'
+    command:
+      - redis-server
+      - --save
+      - ''
+      - --appendonly
+      - 'no'
+      - --maxmemory
+      - 64mb
+      - --maxmemory-policy
+      - noeviction
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 30s
+      timeout: 2s
+      retries: 3
+      start_period: 10s
+      start_interval: 2s

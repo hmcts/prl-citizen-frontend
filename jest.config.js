@@ -15,6 +15,6 @@ module.exports = {
   coverageThreshold: {},
   verbose: true,
   transformIgnorePatterns: [
-    '<rootDir>/node_modules/(?!node-emoji|axios|otplib|@otplib|@scure|query-string|decode-uri-component|filter-obj|split-on-first|sanitize-html|htmlparser2|domhandler|domelementtype|domutils|dom-serializer|deepmerge|escape-string-regexp|is-plain-object|parse-srcset|postcss|launder|entities|uuid)',
+    '<rootDir>/node_modules/(?!@dr.pogodin/csurf|node-emoji|axios|otplib|@otplib|@scure|query-string|decode-uri-component|filter-obj|split-on-first|sanitize-html|htmlparser2|domhandler|domelementtype|domutils|dom-serializer|deepmerge|escape-string-regexp|is-plain-object|parse-srcset|postcss|launder|entities|uuid)',
   ],
 };

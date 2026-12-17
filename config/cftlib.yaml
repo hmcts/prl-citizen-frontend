@@ -43,8 +43,11 @@ health:
 session:
   secret: 'local'
   redis:
-    host:
+    host: '127.0.0.1'
     key:
+    port: 6379
+    tls: false
+    keyPrefix: 'cftlib:prl-citizen-frontend:'
   secureCookie: false
 e2e:
   userTestPassword: ''

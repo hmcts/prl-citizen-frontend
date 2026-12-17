@@ -44,7 +44,11 @@ export const getUserDetails = async (
   const code = encodeURIComponent(rawCode);
   const data = `client_id=${id}&client_secret=${secret}&grant_type=authorization_code&redirect_uri=${callbackUrl}&code=${code}`;
   const headers = { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' };
-  const response: AxiosResponse<OidcResponse> = await Axios.post(tokenUrl, data, { headers });
+  const response: AxiosResponse<OidcResponse> = await Axios.post(tokenUrl, data, {
+    headers,
+    timeout: 30000,
+    signal: AbortSignal.timeout(30000),
+  });
   const jwt: IdTokenJwtPayload = jwt_decode(response.data.id_token);
   return {
     accessToken: response.data.access_token,

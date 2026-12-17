@@ -39,6 +39,10 @@ port: PORT
 session:
   redis:
     host: REDIS_HOST
+    key: REDIS_KEY
+    port: REDIS_PORT
+    tls: REDIS_TLS
+    keyPrefix: REDIS_KEY_PREFIX
   secureCookie: SECURE_COOKIE
 e2e:
   userTestPassword: TEST_PASSWORD

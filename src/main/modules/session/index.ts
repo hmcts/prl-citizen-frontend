@@ -1,3 +1,4 @@
+import { Logger } from '@hmcts/nodejs-logging';
 import config from 'config';
 import ConnectRedis from 'connect-redis';
 import cookieParser from 'cookie-parser';
@@ -36,16 +37,28 @@ export class SessionStorage {
   private getStore(app: Application) {
     const redisHost = config.get('session.redis.host');
     if (redisHost) {
+      const redisKey = config.get('session.redis.key') as string | null;
+      const configuredPort = config.get('session.redis.port');
+      const redisPort = typeof configuredPort === 'number' ? configuredPort : Number(configuredPort);
+      if (!Number.isInteger(redisPort) || redisPort < 1 || redisPort > 65535) {
+        throw new Error('Invalid Redis port configuration');
+      }
+
+      const configuredTls = config.get('session.redis.tls') as boolean | string;
+      if (configuredTls !== true && configuredTls !== false && configuredTls !== 'true' && configuredTls !== 'false') {
+        throw new Error('Invalid Redis TLS configuration');
+      }
       const client = redis.createClient({
         host: redisHost as string,
-        password: config.get('session.redis.key') as string,
-        port: 6380,
-        tls: true,
+        ...(redisKey ? { password: redisKey } : {}),
+        port: redisPort,
+        tls: configuredTls === true || configuredTls === 'true',
         connect_timeout: 15000,
       });
 
+      client.on('error', error => Logger.getLogger('session').error('Redis connection error', { code: error.code }));
       app.locals.redisClient = client;
-      return new RedisStore({ client });
+      return new RedisStore({ client, prefix: `${config.get('session.redis.keyPrefix')}sess:` });
     }
 
     return new FileStore({ path: '/tmp' });

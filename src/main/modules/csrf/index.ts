@@ -15,7 +15,7 @@ export class CSRFToken {
         console.error(`${error.stack || error}`);
         return res.redirect(CSRF_TOKEN_ERROR_URL);
       }
-      next();
+      next(error);
     });
   }
 }
