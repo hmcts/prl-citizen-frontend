@@ -49,7 +49,7 @@ export class OidcMiddleware {
     app.get(SIGN_OUT_URL, async (req, res, next: NextFunction) => {
       await RAProvider.destroy(req as AppRequest);
       const userId = (req.session as AppRequest['session']).user?.id;
-      const endSessionUrl: string = getEndGlobalSessionUrl(`${protocol}${res.locals.host}${port}`);
+      const endSessionUrl: string = getEndGlobalSessionUrl(`${protocol}${res.locals.host}${port}`, req as AppRequest);
 
       req.session.destroy(err => {
         if (err) {

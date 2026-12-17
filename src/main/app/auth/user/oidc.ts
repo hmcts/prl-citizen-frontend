@@ -24,11 +24,11 @@ export const getRedirectUrl = (serviceUrl: string, callbackUrlPageLink: PageLink
   return `${loginUrl}?${params.toString()}`;
 };
 
-export const getEndGlobalSessionUrl = (serviceUrl: string): string => {
+export const getEndGlobalSessionUrl = (serviceUrl: string, req: AppRequest): string => {
   const endSessionUrl: string = config.get('services.idam.endSessionURL');
   const postLogoutRedirectUri = encodeURIComponent(serviceUrl);
 
-  return `${endSessionUrl}?post_logout_redirect_uri=${postLogoutRedirectUri}`;
+  return `${endSessionUrl}?id_token_hint=${req.session.user?.accessToken}&post_logout_redirect_uri=${postLogoutRedirectUri}`;
 };
 
 export const getUserDetails = async (
