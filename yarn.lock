@@ -2569,38 +2569,38 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@launchdarkly/eventsource@npm:0.2.5":
-  version: 0.2.5
-  resolution: "@launchdarkly/eventsource@npm:0.2.5"
-  checksum: 10c0/13546a728c3c3f4a21f0de763ea115613cdff10509a511295e26ab91d8fc0c3300d6cf23bfda8eb06f438bbdcf18af4e33c9b9550e5e0d963b7442fcb8f5a131
+"@launchdarkly/eventsource@npm:0.2.7":
+  version: 0.2.7
+  resolution: "@launchdarkly/eventsource@npm:0.2.7"
+  checksum: 10c0/ea2ddd2972c5d03b4e17e638855b4e6d72d00c6cf376833eb399262bbe6022b75ff66e5b5bd0ee91029d5720421679e192a55ad5980a8ac797b3b84f5a93e1b0
   languageName: node
   linkType: hard
 
-"@launchdarkly/js-sdk-common@npm:2.32.3":
-  version: 2.32.3
-  resolution: "@launchdarkly/js-sdk-common@npm:2.32.3"
-  checksum: 10c0/c4b4b95721ee8f84ba525048a6ba073d9fa5ad222e9068d0e40a18a037824b080b7fdd630b9dff97ebf0b299d079cee3218c6e3b343b2d46bd29bd69d4b5e4d3
+"@launchdarkly/js-sdk-common@npm:2.33.0":
+  version: 2.33.0
+  resolution: "@launchdarkly/js-sdk-common@npm:2.33.0"
+  checksum: 10c0/1e4e779364edfab7d27b8df35d1e9cb2bb20e9d54d53c774d98e5a67d29e1fcd90b3cb45044ed49af220894bcbd4b9689561b4ff836c526cb388cf259194f5b0
   languageName: node
   linkType: hard
 
-"@launchdarkly/js-server-sdk-common@npm:2.26.8":
-  version: 2.26.8
-  resolution: "@launchdarkly/js-server-sdk-common@npm:2.26.8"
+"@launchdarkly/js-server-sdk-common@npm:2.27.1":
+  version: 2.27.1
+  resolution: "@launchdarkly/js-server-sdk-common@npm:2.27.1"
   dependencies:
-    "@launchdarkly/js-sdk-common": "npm:2.32.3"
+    "@launchdarkly/js-sdk-common": "npm:2.33.0"
     semver: "npm:7.5.4"
-  checksum: 10c0/02d7b2fe831538ea7204db81174110128bb453be3f03808b32f46d29251172f3fc97b4ed42d43e760fe039d28ef89c7d5bfe7945c2fdfc106d9e4cc7fc1b4451
+  checksum: 10c0/b4f327835ceb5483829078644ba2c9f82b71c05b3b91120e6b6910b0c355e3c99f75ac7d4e0aa662f042db3d44d8a64f021e6dede63b61a20bd43a55220de91e
   languageName: node
   linkType: hard
 
-"@launchdarkly/node-server-sdk@npm:9.17.1":
-  version: 9.17.1
-  resolution: "@launchdarkly/node-server-sdk@npm:9.17.1"
+"@launchdarkly/node-server-sdk@npm:9.17.3":
+  version: 9.17.3
+  resolution: "@launchdarkly/node-server-sdk@npm:9.17.3"
   dependencies:
-    "@launchdarkly/eventsource": "npm:0.2.5"
-    "@launchdarkly/js-server-sdk-common": "npm:2.26.8"
+    "@launchdarkly/eventsource": "npm:0.2.7"
+    "@launchdarkly/js-server-sdk-common": "npm:2.27.1"
     https-proxy-agent: "npm:^7.0.6"
-  checksum: 10c0/272b7da26083bbce3fb060d2e26eab154ac6edcbf4565cc3023ba4f99baacf4b4efa7d766aef659aae2777bd1a42964f86f5fe64b7437f0ec4a8e506b6def46a
+  checksum: 10c0/feb25371d82efc76a95ab9fddd657cbd04ae0f5f41513fc343322f28e9408a21ef7c5371fc88b71eea58cba92973723de8ab1543c9f1442354517aa296e7b030
   languageName: node
   linkType: hard
 
@@ -10324,7 +10324,7 @@ __metadata:
     "@hmcts/nodejs-healthcheck": "npm:1.8.6"
     "@hmcts/nodejs-logging": "npm:4.0.4"
     "@hmcts/properties-volume": "npm:0.0.14"
-    "@launchdarkly/node-server-sdk": "npm:9.17.1"
+    "@launchdarkly/node-server-sdk": "npm:9.17.3"
     "@pact-foundation/pact": "npm:17.1.4"
     "@types/config": "npm:0.0.41"
     "@types/connect-redis": "npm:0.0.23"
