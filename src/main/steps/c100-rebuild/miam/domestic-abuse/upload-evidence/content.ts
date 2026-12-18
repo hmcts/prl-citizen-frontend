@@ -85,7 +85,7 @@ const cy: typeof en = {
     "Wrth enwi eich ffeiliau, rhaid i chi gynnwys pa barti mae'r ddogfen yn ymwneud â nhw, y math o ddogfen, er enghraifft, datganiad tyst, a'r dyddiad cyflwyno.",
   uploadFileText2: "Er enghraifft, 'Datganiad Tyst -Enw'r Parti 16.01.25'",
   uploadFileText3:
-    "Mae hyn yn bwysig i sicrhau eich bod chi a'r llys yn gallu olrhain y dogfennau yn eich achos. --welsh further translation missing",
+    "Mae hyn yn bwysig i sicrhau eich bod chi a'r llys yn gallu olrhain y dogfennau yn eich achos. Os na fyddwch yn defnyddio'r fformat hwn, efallai y bydd yn rhaid i'r llys newid enwau'r ffeiliau.",
   uploadFileText4: 'Uwchlwytho ffeiliau o gyfrifiadur',
   uploadFileText5:
     "I uwchlwytho ffeiliau lluosog, dewiswch yr un cyntaf, yna daliwch y botwm 'Ctrl' (neu allwedd 'Command' ar gyfer cyfrifiaduron Apple) a dewiswch y ffeiliau eraill.",
