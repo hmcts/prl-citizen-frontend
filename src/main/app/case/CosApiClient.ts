@@ -551,7 +551,7 @@ export class CosApiClient {
 }
 
 export interface CourtOnboardingResponse {
-  epimmsId: string;
+  epimmsId: string | null;
   courtName: string | null;
   onboarded: boolean;
 }

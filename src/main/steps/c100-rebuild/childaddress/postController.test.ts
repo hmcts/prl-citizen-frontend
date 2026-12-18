@@ -104,6 +104,26 @@ describe('C100ChildPostCodePostController', () => {
     expect(res.redirect).toHaveBeenCalled();
   });
 
+  test.each([
+    [true, 'https://c100-application-staging.apps.live-1.cloud-platform.service.justice.gov.uk/'],
+    [false, 'https://apply-to-court-about-child-arrangements.service.justice.gov.uk'],
+  ])(
+    'when a valid postcode has no CSV mapping, redirect to legacy with testingSupport=%s',
+    async (testingSupport, legacyUrl) => {
+      mockFindCourtByPostCodeViaCosApi.mockResolvedValue({ epimmsId: null, courtName: null, onboarded: false });
+      req.session.testingSupport = testingSupport;
+      req.body.c100RebuildChildPostCode = 'G206HQ';
+
+      await new C100ChildPostCodePostController(mockFormContent.fields).post(req, res);
+
+      expect(mockFindCourtByPostCodeViaCosApi).toHaveBeenCalledWith('G206HQ', req.session.user);
+      expect(req.session.errors).toEqual([]);
+      expect(req.locals.C100Api.createCase).not.toHaveBeenCalled();
+      expect(req.session.destroy).toHaveBeenCalled();
+      expect(res.redirect).toHaveBeenCalledWith(legacyUrl);
+    }
+  );
+
   test('when the court name differs, use the COS onboarding decision', async () => {
     mockFindCourtByPostCodeViaCosApi.mockResolvedValue({
       ...onboardedCourt,
@@ -136,6 +156,7 @@ describe('C100ChildPostCodePostController', () => {
     undefined,
     '',
     'No Court Fetched',
+    { ...onboardedCourt, epimmsId: null },
     { ...onboardedCourt, epimmsId: '' },
     { ...onboardedCourt, epimmsId: '   ' },
     { epimmsId: '234946', courtName: 'Swansea' },

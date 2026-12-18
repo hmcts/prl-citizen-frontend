@@ -63,7 +63,7 @@ export default class C100ChildPostCodePostController extends PostController<AnyO
       }
 
       const court = await client.findCourtByPostCodeViaCosApi(formData.c100RebuildChildPostCode as string, user);
-      if (!court?.epimmsId?.trim() || typeof court.onboarded !== 'boolean') {
+      if (typeof court?.onboarded !== 'boolean' || (court.onboarded && !court.epimmsId?.trim())) {
         req.session.errors = this.handleError(req.session.errors, 'invalid');
         return this.redirect(req, res);
       }
