@@ -26,9 +26,12 @@ const en = {
   maximumUploadedFilesText: 'You can upload a maximum of 20 files.',
   beforeUploadingHeading: 'Before you upload your files',
   uploadFileText1:
-    'Give each file a name that clearly explains what it is. This will help you and the court to keep track of the documents in your case.',
-  uploadFileText2: 'Uploading multiple files from a computer',
+    "When naming your files you must include which party the document relates to, the type of document, for example 'witness statement', and the date of submission.",
+  uploadFileText2: "For example, 'PartyName Witness Statement 16.01.25'",
   uploadFileText3:
+    'This is important to make sure that you and the court can keep track of the documents in your case. If you do not use this format, the court may need to change the filenames.',
+  uploadFileText4: 'Uploading multiple files from a computer',
+  uploadFileText5:
     "To upload multiple files select the first one, then hold down the 'Ctrl' key (or 'Command' key for Apple computers) and select the other files.",
   filesAddedHeading: 'Files added',
   chooseFile: 'Choose files',
@@ -79,9 +82,12 @@ const cy = {
     },
   },
   uploadFileText1:
-    "Rhowch enw i bob ffeil sy'n esbonio'n glir beth ydyw. Bydd hyn yn eich helpu chi a'r llys i gadw trefn ar y dogfennau yn eich achos.",
-  uploadFileText2: 'Uwchlwytho ffeiliau o gyfrifiadur',
+    "Wrth enwi eich ffeiliau, rhaid i chi gynnwys pa barti mae'r ddogfen yn ymwneud â nhw, y math o ddogfen, er enghraifft, datganiad tyst, a'r dyddiad cyflwyno.",
+  uploadFileText2: "Er enghraifft, 'Datganiad Tyst -Enw'r Parti 16.01.25'",
   uploadFileText3:
+    "Mae hyn yn bwysig i sicrhau eich bod chi a'r llys yn gallu olrhain y dogfennau yn eich achos. Os na fyddwch yn defnyddio'r fformat hwn, efallai y bydd yn rhaid i'r llys newid enwau'r ffeiliau.",
+  uploadFileText4: 'Uwchlwytho ffeiliau o gyfrifiadur',
+  uploadFileText5:
     "I uwchlwytho ffeiliau lluosog, dewiswch yr un cyntaf, yna daliwch y botwm 'Ctrl' (neu allwedd 'Command' ar gyfer cyfrifiaduron Apple) a dewiswch y ffeiliau eraill.",
   filesAddedHeading: "Ffeiliau wedi'u hychwanegu",
   chooseFile: 'Dewis ffeiliau',
@@ -142,7 +148,7 @@ describe('C100-rebuild > MIAM >  domestic-abuse > upload-evidence', () => {
     ).toStrictEqual({
       errorMessage: null,
       hintText:
-        'Give each file a name that clearly explains what it is. This will help you and the court to keep track of the documents in your case.',
+        "When naming your files you must include which party the document relates to, the type of document, for example 'witness statement', and the date of submission.",
       labelText: 'Upload your documents',
       noFilesText: 'No files uploaded',
       removeFileText: 'Remove',
@@ -196,7 +202,7 @@ describe('C100-rebuild > MIAM >  domestic-abuse > upload-evidence', () => {
     ).toStrictEqual({
       errorMessage: 'Files must be under 20MB.',
       hintText:
-        'Give each file a name that clearly explains what it is. This will help you and the court to keep track of the documents in your case.',
+        "When naming your files you must include which party the document relates to, the type of document, for example 'witness statement', and the date of submission.",
       labelText: 'Upload your documents',
       noFilesText: 'No files uploaded',
       removeFileText: 'Remove',
