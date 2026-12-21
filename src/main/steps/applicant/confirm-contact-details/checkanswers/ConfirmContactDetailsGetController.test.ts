@@ -31,6 +31,7 @@ describe('ConfirmContactDetailsGetController', () => {
   beforeEach(() => {
     getSystemUserMock.mockResolvedValue({
       accessToken: 'token',
+      idToken: 'token',
       id: '1234',
       email: 'user@caseworker.com',
       givenName: 'case',

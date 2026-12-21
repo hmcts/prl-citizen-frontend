@@ -7,6 +7,7 @@ import { UserDetails } from '../controller/AppRequest';
 
 const userDetails: UserDetails = {
   accessToken: '123',
+  idToken: '123',
   email: 'billy@bob.com',
   givenName: 'billy',
   familyName: 'bob',

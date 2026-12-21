@@ -8,6 +8,7 @@ describe('tasklist index', () => {
   const userDetails = {
     id: '123',
     accessToken: 'mock-user-access-token',
+    idToken: 'mock-user-id-token',
     name: 'test',
     givenName: 'First name',
     familyName: 'Last name',

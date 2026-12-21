@@ -30,7 +30,7 @@ describe('Signed Out Controllers', () => {
         save: jest.fn(),
         touch: jest.fn(),
         userCase: { id: '123', state: State.Applicant2Approved },
-        user: { accessToken: 'token', email: 'test@example.com', givenName: 'John', familyName: 'Doe', id: 'id123' },
+        user: { accessToken: 'token', idToken: 'token', email: 'test@example.com', givenName: 'John', familyName: 'Doe', id: 'id123' },
         enableC100CaseProgressionTrainTrack: false,
         enableCaseTrainTrack: false,
         testingSupport: false,

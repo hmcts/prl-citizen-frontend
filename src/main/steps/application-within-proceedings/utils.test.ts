@@ -400,6 +400,7 @@ describe('AWP utils', () => {
     const res = mockResponse();
     const userDetails: UserDetails = {
       accessToken: '123',
+      idToken: '123',
       email: 'billy@bob.com',
       givenName: 'billy',
       familyName: 'bob',
