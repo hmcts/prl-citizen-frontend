@@ -1,8 +1,14 @@
 import languageAssertions from '../../../../../test/unit/utils/languageAssertions';
-import { C100OrderTypes } from '../../../../app/case/definition';
+import { C100OrderTypes, YesNoEmpty } from '../../../../app/case/definition';
 import { FormContent, FormFields, FormOptions, LanguageLookup } from '../../../../app/form/Form';
 //import { atLeastOneFieldIsChecked, isFieldFilledIn } from '../../../../app/form/validation';
-import { Validator, areDateFieldsFilledIn, isDateInputInvalid, isFutureDate } from '../../../../app/form/validation';
+import {
+  Validator,
+  areDateFieldsFilledIn,
+  isDateInputInvalid,
+  isFieldFilledIn,
+  isFutureDate,
+} from '../../../../app/form/validation';
 import { CommonContent, generatePageContent } from '../../../common/common.content';
 
 import { generateContent, generateFormFields, getOrderSessionDataShape } from './content';
@@ -10,7 +16,7 @@ import { generateContent, generateFormFields, getOrderSessionDataShape } from '.
 jest.mock('../../../../app/form/validation');
 
 const en = {
-  title: 'Provide details of the order that you (the applicant) or the children have been involved in (optional)',
+  title: 'Provide details of the order that you (the applicant) or the children have been involved in',
   additionalNote:
     'If you do not have the specific details, you can skip this section and proceed with the application.',
   emergencyProtectionOrderLabel: 'Emergency Protection Order',
@@ -38,7 +44,7 @@ const en = {
   orderEndDateLabel: 'What date did it end? (optional)',
   orderDateHint: 'For example, 31 3 2015',
   isCurrentOrderLabel: 'Is this a current order? (optional)',
-  copyOfOrderLabel: 'Do you have a copy of the order? (optional)',
+  copyOfOrderLabel: 'Do you have a copy of the order?',
   addOrderLabel: 'Add another order',
   yes1: 'Yes',
   no1: 'No',
@@ -59,11 +65,14 @@ const en = {
       incompleteYear: 'Order end date must include a year',
       invalidDateInFuture: 'Order end date must be in the past',
     },
+    orderCopy: {
+      required: 'Please complete the question “Do you have a copy of the order?”',
+    },
   },
 };
 
 const cy = {
-  title: 'Darparu manylion am y gorchymyn yr ydych chi (y ceisydd) neu’r plant wedi bod yn rhan ohono (dewisol)',
+  title: 'Darparu manylion am y gorchymyn yr ydych chi (y ceisydd) neu’r plant wedi bod yn rhan ohono',
   additionalNote: "Os nad oes gennych y manylion penodol, gallwch hepgor yr adran hon a pharhau â'r cais.",
   emergencyProtectionOrderLabel: 'Gorchymyn Diogelu Brys',
   childArrangementOrderLabel: 'Gorchymyn Trefniadau Plant',
@@ -90,7 +99,7 @@ const cy = {
   orderEndDateLabel: 'Ar pa ddyddiad y daeth i ben? (dewisol) ',
   orderDateHint: ' Er enghraifft, 31 3 2015',
   isCurrentOrderLabel: 'Ai gorchymyn cyfredol yw hwn? (dewisol)',
-  copyOfOrderLabel: 'A oes gennych chi gopi o’r gorchymyn? (dewisol)',
+  copyOfOrderLabel: 'A oes gennych chi gopi o’r gorchymyn?',
   addOrderLabel: 'Ychwanegu gorchymyn arall',
   yes1: 'Ie',
   no1: 'Na',
@@ -111,10 +120,14 @@ const cy = {
       incompleteYear: 'Rhaid i ddyddiad dod i ben y gorchymyn gynnwys blwyddyn',
       invalidDateInFuture: 'Rhaid i ddyddiad dod i ben y gorchymyn fod yn y gorffennol',
     },
+    orderCopy: {
+      required: 'Cwblhewch y cwestiwn “A oes gennych gopi o’r gorchymyn?”',
+    },
   },
 };
 /* eslint-disable @typescript-eslint/ban-types */
 describe('other proceedings > order-details > content', () => {
+  const { isFieldFilledIn: realIsFieldFilledIn } = jest.requireActual('../../../../app/form/validation');
   const commonContent = {
     language: 'en',
     additionalData: {
@@ -316,5 +329,21 @@ describe('other proceedings > order-details > content', () => {
     expect(
       (form?.saveAndComeLater?.text as LanguageLookup)(generatePageContent({ language: 'en' }) as Record<string, never>)
     ).toBe('Save and come back later');
+  });
+
+  test('should validate orderCopy values Yes, No and undefined', () => {
+    const { fieldset1: fieldset } = fields as Record<string, FormFields>;
+    const orderCopy = fieldset.subFields['orderCopy-1'] as FormOptions;
+
+    (isFieldFilledIn as jest.Mock).mockImplementation(realIsFieldFilledIn);
+    (isFieldFilledIn as jest.Mock).mockClear();
+
+    expect((orderCopy.validator as Validator)(YesNoEmpty.YES)).toBe('');
+    expect((orderCopy.validator as Validator)(YesNoEmpty.NO)).toBe('');
+    expect((orderCopy.validator as Validator)(undefined)).toBe('required');
+
+    expect(isFieldFilledIn).toHaveBeenNthCalledWith(1, YesNoEmpty.YES);
+    expect(isFieldFilledIn).toHaveBeenNthCalledWith(2, YesNoEmpty.NO);
+    expect(isFieldFilledIn).toHaveBeenNthCalledWith(3, undefined);
   });
 });
