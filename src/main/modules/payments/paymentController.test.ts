@@ -476,6 +476,7 @@ describe('C100 payment return after submission', () => {
 describe('PaymentController', () => {
   const userDetails: UserDetails = {
     accessToken: '123',
+    idToken: '123',
     email: 'billy@bob.com',
     givenName: 'billy',
     familyName: 'bob',

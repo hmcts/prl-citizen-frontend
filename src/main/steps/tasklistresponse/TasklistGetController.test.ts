@@ -46,6 +46,7 @@ describe('GetCaseController', () => {
     });
     getSystemUserMock.mockResolvedValue({
       accessToken: 'token',
+      idToken: 'token',
       id: '0c09b130-2eba-4ca8-a910-1f001bac01e6',
       email: 'user@caseworker.com',
       givenName: 'case',

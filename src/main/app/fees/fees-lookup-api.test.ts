@@ -15,6 +15,7 @@ describe('getC100ApplicationFee', () => {
   const mockedAxios = axios as jest.Mocked<typeof axios>;
   const userDetails: UserDetails = {
     accessToken: '123',
+    idToken: '123',
     email: 'billy@bob.com',
     givenName: 'billy',
     familyName: 'bob',

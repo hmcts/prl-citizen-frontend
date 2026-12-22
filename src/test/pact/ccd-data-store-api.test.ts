@@ -46,6 +46,7 @@ describe('ccd_data_store createCases and getCases API', () => {
       .executeTest(async mockServer => {
         const userDetails = {
           accessToken: 'mock-user-access-token',
+          idToken: 'mock-user-id-token',
           id: '123456',
           email: 'user@hmcts.net',
           givenName: 'Firstname',

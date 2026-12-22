@@ -8,6 +8,7 @@ describe('tasklist index', () => {
   const userDetails = {
     id: '123',
     accessToken: 'mock-user-access-token',
+    idToken: 'mock-user-id-token',
     name: 'test',
     givenName: 'First name',
     familyName: 'Last name',
@@ -2970,6 +2971,7 @@ describe('tasklist index', () => {
       const userDetails1 = {
         id: '1234',
         accessToken: 'mock-user-access-token',
+        idToken: 'mock-user-id-token',
         name: 'test',
         givenName: 'First name',
         familyName: 'Last name',
@@ -3325,6 +3327,7 @@ describe('c100 respondent', () => {
   const userDetails = {
     id: '1234',
     accessToken: 'mock-user-access-token',
+    idToken: 'mock-user-id-token',
     name: 'test',
     givenName: 'First name',
     familyName: 'Last name',

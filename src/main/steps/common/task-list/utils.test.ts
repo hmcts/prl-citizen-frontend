@@ -87,6 +87,7 @@ describe('testcase for partyname', () => {
     const party = PartyType.RESPONDENT;
     const userDetail = {
       accessToken: '1234',
+      idToken: '1234',
       id: '12345',
       email: 'abc',
       givenName: 'John',
@@ -104,6 +105,7 @@ describe('testcase for partyname', () => {
     const party = PartyType.APPLICANT;
     const userDetail = {
       accessToken: '1234',
+      idToken: '1234',
       id: '12345',
       email: 'abc',
       givenName: 'John',
@@ -133,6 +135,7 @@ describe('testcase for partyname', () => {
     const party = PartyType.APPLICANT;
     const userDetail = {
       accessToken: '1234',
+      idToken: '1234',
       id: '12345',
       email: 'abc',
       givenName: 'John',
@@ -212,6 +215,7 @@ describe('testcase for partyname', () => {
     const party = PartyType.RESPONDENT;
     const userDetail = {
       accessToken: '1234',
+      idToken: '1234',
       id: '12345',
       email: 'abc',
       givenName: 'John',
@@ -291,6 +295,7 @@ describe('testcase for partyname', () => {
     const party = PartyType.APPLICANT;
     const userDetail = {
       accessToken: '1234',
+      idToken: '1234',
       id: '12345',
       email: 'abc',
       givenName: 'John',
@@ -305,6 +310,7 @@ describe('testcase for partyname', () => {
     const party = PartyType.CHILDREN;
     const userDetail = {
       accessToken: '1234',
+      idToken: '1234',
       id: '12345',
       email: 'abc',
       givenName: 'John',
