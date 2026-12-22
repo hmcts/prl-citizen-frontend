@@ -28,7 +28,7 @@ export const getEndGlobalSessionUrl = (serviceUrl: string, req: AppRequest): str
   const endSessionUrl: string = config.get('services.idam.endSessionURL');
   const postLogoutRedirectUri = encodeURIComponent(serviceUrl);
 
-  return `${endSessionUrl}?id_token_hint=${req.session.user?.idToken}&post_logout_redirect_uri=${postLogoutRedirectUri}`;
+  return `${endSessionUrl}?id_token_hint=${req.session.user.idToken}&post_logout_redirect_uri=${postLogoutRedirectUri}`;
 };
 
 export const getUserDetails = async (
