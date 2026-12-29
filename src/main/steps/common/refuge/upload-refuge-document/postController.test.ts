@@ -20,6 +20,7 @@ describe('C8 Refuge > upload refuge doc > postController', () => {
   });
 
   test('should upload document and redirect', async () => {
+    req.session.user.id = 'applicant-id';
     req.body = { uploadFile: true };
     req.files = { c8RefugeDocument: { name: 'test.jpg', data: '', mimetype: 'text' } };
     req.url = '/applicant/refuge/upload-refuge-document';
@@ -38,6 +39,7 @@ describe('C8 Refuge > upload refuge doc > postController', () => {
     await controller.post(req, res);
     await new Promise(process.nextTick);
 
+    expect(req.session.c8Upload).toEqual({ caseId: '1234', userId: 'applicant-id', documentUrl: 'test2/1234' });
     expect(req.session.userCase.refugeDocument).toStrictEqual({
       document_url: 'test2/1234',
       document_binary_url: 'binary/test2/1234',

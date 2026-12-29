@@ -143,9 +143,11 @@ describe('C100ChildPostCodePostController', () => {
     req.body.c100RebuildChildPostCode = 'SA1 2DZ';
     mockFeatureToggle.isOsCourtLookupEnabled.mockResolvedValue(false);
 
+    req.session.user.id = 'applicant-id';
     await new C100ChildPostCodePostController(mockFormContent.fields).post(req, res);
 
     expect(req.session.errors).toEqual([]);
+    expect(req.session.c100DraftEditor).toEqual({ caseId: '1234', userId: 'applicant-id' });
     expect(req.locals.C100Api.createCase).toHaveBeenCalled();
     expect(req.session.userCase).toEqual({
       caseId: '1234',

@@ -89,7 +89,7 @@ export default class DownloadDocumentController {
       const loggedInPartyType = getCasePartyType(req.session.userCase, req.session.user.id);
 
       const access = getDocumentAccess(
-        req.session.userCase,
+        req.session,
         documentId,
         loggedInPartyType,
         req.params.partyType,

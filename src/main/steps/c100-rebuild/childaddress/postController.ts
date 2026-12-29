@@ -52,6 +52,7 @@ export default class C100ChildPostCodePostController extends PostController<AnyO
         c100RebuildChildPostCode,
       } = await req.locals.C100Api.createCase(req);
 
+      req.session.c100DraftEditor = { caseId, userId: req.session.user.id };
       req.session.userCaseList = [];
       req.session.userCase = {
         caseId,
