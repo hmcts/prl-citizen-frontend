@@ -9,109 +9,68 @@ import { RespondentSubmitResponseController } from './RespondentSubmitResponseCo
 
 describe('RespondentSubmitResponseController', () => {
   const controller = new RespondentSubmitResponseController();
-  const req = mockRequest();
-  const res = mockResponse();
-  const submitRespondentResponseMock = jest.spyOn(CosApiClient.prototype, 'submitC7Response');
-  const generateC7DraftDocumenteMock = jest.spyOn(CosApiClient.prototype, 'generateC7DraftDocument');
-  const downloadDocumentDocumenteMock = jest.spyOn(CosApiClient.prototype, 'downloadDocument');
-  let partyDetails;
-  const document = {
-    document_binary_url:
-      'http://dm-store-aat.service.core-compute-aat.internal/documents/c9f56483-6e2d-43ce-9de8-72661755b87c/binary',
-    document_filename: 'MOCK_FILENAME',
-    document_url:
-      'http://dm-store-aat.service.core-compute-aat.internal/documents/c9f56483-6e2d-43ce-9de8-72661755b87c',
-  };
+  const createRequest = (language = 'en') =>
+    mockRequest({
+      params: { language },
+      session: { user: { id: 'user-id', accessToken: 'token' } },
+      userCase: {
+        id: 'case-id',
+        caseTypeOfApplication: CaseType.C100,
+        caseInvites: [{ value: { partyId: 'party-id', invitedUserId: 'user-id' } }],
+        respondents: [{ id: 'party-id', value: { user: { idamId: 'user-id' } } }],
+      },
+    });
+  const generateDraft = jest.spyOn(CosApiClient.prototype, 'generateC7DraftDocument');
+  const downloadDocument = jest.spyOn(CosApiClient.prototype, 'downloadDocument');
+  const draft = {
+    document_filename: 'C7 draft.pdf',
+    document_url: 'documents/draft-id',
+    document_binary_url: 'documents/draft-id/binary',
+  } as Document;
+
   beforeEach(() => {
-    submitRespondentResponseMock.mockResolvedValue(req.session.userCase);
-    generateC7DraftDocumenteMock.mockResolvedValue(document as unknown as Document);
-    downloadDocumentDocumenteMock.mockResolvedValue({
-      headers: { 'content-type': 'test' },
-      data: {},
-    } as unknown as AxiosResponse);
-  });
-  afterEach(() => {
-    submitRespondentResponseMock.mockClear();
-    generateC7DraftDocumenteMock.mockClear();
+    jest.clearAllMocks();
+    generateDraft.mockResolvedValue(draft);
+    downloadDocument.mockResolvedValue({
+      headers: { 'content-type': 'application/pdf' },
+      data: 'draft contents',
+    } as AxiosResponse);
   });
 
-  test('generateAndDownloadC7ResponseDraftDocument', async () => {
-    req.session.userCase.id = '12234567890';
-    req.session.userCase.caseTypeOfApplication = CaseType.C100;
-    req.session.user.id = '12234567890';
-    req.session.userCase.caseInvites = [
-      {
-        id: 'string',
-        value: {
-          partyId: '12234567890',
-          caseInviteEmail: 'string',
-          accessCode: 'string',
-          invitedUserId: '12234567890',
-          expiryDate: 'string',
-          isApplicant: 'Yes',
-        },
-      },
-    ];
-    partyDetails = [
-      {
-        id: '12234567890',
-        value: {
-          address: {
-            AddressLine1: 'Flatc1',
-            AddressLine2: 'Unkonwn lane',
-            County: 'Dummy County',
-            PostCode: 'SW13ND',
-            PostTown: 'Dummy Town',
-          },
-          dateOfBirth: '2000-11-14',
-          email: 'a.b@test.com',
-          firstName: 'John',
-          isAtAddressLessThan5Years: 'Yes',
-
-          phoneNumber: '0987654321',
-          placeOfBirth: 'london',
-          previousName: 'Johnny Smith',
-          user: {
-            idamId: '12234567890',
-            email: '',
-          },
-        },
-      },
-    ];
-    req.session.userCase.respondents = partyDetails;
+  test.each(['en', 'cy'])('downloads the generated C7 draft in %s', async language => {
+    const req = createRequest(language);
+    const res = mockResponse();
     await controller.generateAndDownloadC7ResponseDraftDocument(req, res);
-    expect(res.end).toHaveBeenCalled();
+
+    expect(generateDraft).toHaveBeenCalledWith('case-id', 'party-id', language === 'cy');
+    expect(downloadDocument).toHaveBeenCalledWith('draft-id', 'user-id');
+    expect(res.setHeader).toHaveBeenCalledWith('Content-Disposition', 'attachment; filename=C7 draft.pdf;');
+    expect(res.setHeader).toHaveBeenCalledWith('Content-Type', 'application/pdf');
+    expect(res.end).toHaveBeenCalledWith('draft contents');
+    expect(req.params).toEqual({ language });
   });
 
-  test('generateAndDownloadC7ResponseDraftDocument with error', async () => {
-    generateC7DraftDocumenteMock.mockRejectedValue({ status: '500' });
-    req.session.userCase.id = '12234567890';
-    req.session.user.id = '1234';
-    req.session.userCase = {
-      caseTypeOfApplication: 'C100',
-      respondents: [
-        {
-          id: '1234',
-          value: {
-            response: {
-              citizenFlags: {},
-            },
-            user: {
-              idamId: '1234',
-            },
-          },
-        },
-      ],
-      caseInvites: [
-        {
-          value: {
-            partyId: '1234',
-            invitedUserId: '1234',
-          },
-        },
-      ],
-    };
-    req.session.userCase.respondents = partyDetails;
-    await expect(controller.generateAndDownloadC7ResponseDraftDocument(req, res)).rejects.toThrow();
+  test('does not download a draft if generation fails', async () => {
+    generateDraft.mockRejectedValueOnce(new Error('Generation failed'));
+    await expect(
+      controller.generateAndDownloadC7ResponseDraftDocument(createRequest(), mockResponse())
+    ).rejects.toThrow('Generation failed');
+    expect(downloadDocument).not.toHaveBeenCalled();
+  });
+
+  test('does not download an incomplete draft', async () => {
+    generateDraft.mockResolvedValueOnce({ ...draft, document_url: '' });
+    await expect(
+      controller.generateAndDownloadC7ResponseDraftDocument(createRequest(), mockResponse())
+    ).rejects.toThrow('Incomplete C7 draft document');
+    expect(downloadDocument).not.toHaveBeenCalled();
+  });
+
+  test('rejects a request without a case party', async () => {
+    const response = mockResponse();
+    await controller.generateAndDownloadC7ResponseDraftDocument(mockRequest(), response);
+    expect(response.status).toHaveBeenCalledWith(403);
+    expect(generateDraft).not.toHaveBeenCalled();
+    expect(downloadDocument).not.toHaveBeenCalled();
   });
 });

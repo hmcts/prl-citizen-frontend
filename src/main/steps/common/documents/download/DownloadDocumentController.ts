@@ -8,9 +8,9 @@ import { AppRequest, UserDetails } from '../../../../app/controller/AppRequest';
 import { AnyObject } from '../../../../app/controller/PostController';
 import { getCasePartyType } from '../../../prl-cases/dashboard/utils';
 import { DocumentCategory } from '../definitions';
-import { DOCUMENT_LANGUAGE, deTransformFileName, transformFileName } from '../download/utils';
 
 import { getDocumentAccess } from './documentAccess';
+import { DOCUMENT_LANGUAGE, deTransformFileName, sendDocument, transformFileName } from './utils';
 
 @autobind
 export default class DownloadDocumentController {
@@ -106,20 +106,9 @@ export default class DownloadDocumentController {
         documentId,
         req.session.user.id
       );
-      const contentType = document.headers?.['content-type'];
-
-      if (typeof contentType === 'string') {
-        res.setHeader('Content-Type', contentType);
-      } else if (Array.isArray(contentType) && contentType.length > 0) {
-        res.setHeader('Content-Type', contentType[0]);
-      }
-      res.setHeader(
-        'Content-Disposition',
-        `${forceDownload === 'forceDownload' ? 'attachment' : 'inline'}; filename=${deTransformFileName(documentName)};` //check with vivek
-      );
-      res.end(document.data);
+      sendDocument(res, document, deTransformFileName(documentName), forceDownload === 'forceDownload');
     } catch (error) {
-      req.locals.logger.error(`Error occured, cannot download the document. ${error.response.status}`);
+      req.locals.logger.error(`Cannot download document: ${error.response?.status ?? error.message}`);
       req.locals.logger.info(
         'documentId, documentName, documentType ',
         `${documentId}, ${documentName}, ${documentType}`
