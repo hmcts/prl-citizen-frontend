@@ -68,6 +68,7 @@ export default class C8RefugeploadDocumentPostController extends PostController<
         );
       } else {
         req.session.userCase.refugeDocument = response.document;
+        req.session.c8Upload = { caseId: caseData.id, userId: user.id, documentUrl: response.document.document_url };
       }
       req.session.errors = removeErrors(req.session.errors);
     } catch (e) {

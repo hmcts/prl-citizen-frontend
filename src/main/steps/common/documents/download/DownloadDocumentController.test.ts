@@ -21,7 +21,9 @@ jest.mock('config');
 jest.mock('axios');
 jest.mock('../../../../app/auth/service/get-service-auth-token');
 
-test('should throw error when fail to download', () => {
+test('should throw an error if the download fails', async () => {
+  req.params = { documentId: '123' };
+  req.session.userCase.finalDocument = { document_url: 'documents/123', document_filename: 'test.pdf' };
   downloadDocumentMock.mockRejectedValueOnce({
     response: {
       status: 500,
@@ -30,7 +32,7 @@ test('should throw error when fail to download', () => {
       method: 'GET',
     },
   });
-  expect(controller.download(req, res)).rejects.toThrow('Error occured, cannot download the document.');
+  await expect(controller.download(req, res)).rejects.toThrow('Error occured, cannot download the document.');
 });
 describe('DownloadDocumentController', () => {
   beforeEach(() => {
@@ -49,7 +51,7 @@ describe('DownloadDocumentController', () => {
   afterEach(() => {
     jest.clearAllMocks();
   });
-  test('should download correct document c100 final english', () => {
+  test('should download the final C100 application in English', async () => {
     req.session.userCase = {
       ...mockUserCase,
       finalDocument: {
@@ -69,11 +71,11 @@ describe('DownloadDocumentController', () => {
         forceDownload: '',
         language: DOCUMENT_LANGUAGE.ENGLISH,
       }));
-    controller.download(req, res);
-    expect(downloadDocumentMock).toHaveBeenCalled;
-    expect(res.end).toHaveBeenCalled;
+    await controller.download(req, res);
+    expect(downloadDocumentMock).toHaveBeenCalled();
+    expect(res.end).toHaveBeenCalled();
   });
-  test('should download correct document c100 draft welsh', () => {
+  test('should download the draft C100 application in Welsh', async () => {
     req.session.userCase = {
       ...mockUserCase,
       c100DraftDocWelsh: {
@@ -93,11 +95,11 @@ describe('DownloadDocumentController', () => {
         forceDownload: '',
         language: DOCUMENT_LANGUAGE.WELSH,
       }));
-    controller.download(req, res);
-    expect(downloadDocumentMock).toHaveBeenCalled;
-    expect(res.end).toHaveBeenCalled;
+    await controller.download(req, res);
+    expect(downloadDocumentMock).toHaveBeenCalled();
+    expect(res.end).toHaveBeenCalled();
   });
-  test('should download correct document fl401-application welsh', () => {
+  test('should download the FL401 application in Welsh', async () => {
     req.session.userCase = {
       ...mockUserCase,
       finalWelshDocument: {
@@ -117,11 +119,11 @@ describe('DownloadDocumentController', () => {
         forceDownload: '',
         language: DOCUMENT_LANGUAGE.WELSH,
       }));
-    controller.download(req, res);
-    expect(downloadDocumentMock).toHaveBeenCalled;
-    expect(res.end).toHaveBeenCalled;
+    await controller.download(req, res);
+    expect(downloadDocumentMock).toHaveBeenCalled();
+    expect(res.end).toHaveBeenCalled();
   });
-  test('should download correct document cada-document english', () => {
+  test('should download the CADA document in English', async () => {
     req.session.userCase = {
       ...mockUserCase,
       finalDocument: {
@@ -141,11 +143,11 @@ describe('DownloadDocumentController', () => {
         forceDownload: '',
         language: DOCUMENT_LANGUAGE.ENGLISH,
       }));
-    controller.download(req, res);
-    expect(downloadDocumentMock).toHaveBeenCalled;
-    expect(res.end).toHaveBeenCalled;
+    await controller.download(req, res);
+    expect(downloadDocumentMock).toHaveBeenCalled();
+    expect(res.end).toHaveBeenCalled();
   });
-  test('should download correct document aoh-document english', () => {
+  test('should download the AOH document in English', async () => {
     req.session.userCase = {
       ...mockUserCase,
       c1ADocument: {
@@ -165,11 +167,11 @@ describe('DownloadDocumentController', () => {
         forceDownload: '',
         language: DOCUMENT_LANGUAGE.ENGLISH,
       }));
-    controller.download(req, res);
-    expect(downloadDocumentMock).toHaveBeenCalled;
-    expect(res.end).toHaveBeenCalled;
+    await controller.download(req, res);
+    expect(downloadDocumentMock).toHaveBeenCalled();
+    expect(res.end).toHaveBeenCalled();
   });
-  test('should download correct document aoh-document welsh', () => {
+  test('should download the AOH document in Welsh', async () => {
     req.session.userCase = {
       ...mockUserCase,
       c1AWelshDocument: {
@@ -189,11 +191,11 @@ describe('DownloadDocumentController', () => {
         forceDownload: '',
         language: DOCUMENT_LANGUAGE.WELSH,
       }));
-    controller.download(req, res);
-    expect(downloadDocumentMock).toHaveBeenCalled;
-    expect(res.end).toHaveBeenCalled;
+    await controller.download(req, res);
+    expect(downloadDocumentMock).toHaveBeenCalled();
+    expect(res.end).toHaveBeenCalled();
   });
-  test('should download correct document c7-response-document English', () => {
+  test('should download the C7 response document in English', async () => {
     req.session.userCase = {
       ...mockUserCase,
       respondentDocuments: [
@@ -229,11 +231,11 @@ describe('DownloadDocumentController', () => {
         forceDownload: '',
         language: DOCUMENT_LANGUAGE.ENGLISH,
       }));
-    controller.download(req, res);
-    expect(downloadDocumentMock).toHaveBeenCalled;
-    expect(res.end).toHaveBeenCalled;
+    await controller.download(req, res);
+    expect(downloadDocumentMock).toHaveBeenCalled();
+    expect(res.end).toHaveBeenCalled();
   });
-  test('should download correct document c7-response-document Welsh', () => {
+  test('should download the C7 response document in Welsh', async () => {
     req.session.userCase = {
       ...mockUserCase,
       respondentDocuments: [
@@ -269,11 +271,11 @@ describe('DownloadDocumentController', () => {
         forceDownload: '',
         language: DOCUMENT_LANGUAGE.WELSH,
       }));
-    controller.download(req, res);
-    expect(downloadDocumentMock).toHaveBeenCalled;
-    expect(res.end).toHaveBeenCalled;
+    await controller.download(req, res);
+    expect(downloadDocumentMock).toHaveBeenCalled();
+    expect(res.end).toHaveBeenCalled();
   });
-  test('should download correct document c1a-application-document Welsh', () => {
+  test('should download the C1A application document in Welsh', async () => {
     req.session.userCase = {
       ...mockUserCase,
       respondentDocuments: [
@@ -309,11 +311,11 @@ describe('DownloadDocumentController', () => {
         forceDownload: '',
         language: DOCUMENT_LANGUAGE.WELSH,
       }));
-    controller.download(req, res);
-    expect(downloadDocumentMock).toHaveBeenCalled;
-    expect(res.end).toHaveBeenCalled;
+    await controller.download(req, res);
+    expect(downloadDocumentMock).toHaveBeenCalled();
+    expect(res.end).toHaveBeenCalled();
   });
-  test('should download correct document c1a-application-document English', () => {
+  test('should download the C1A application document in English', async () => {
     req.session.userCase = {
       ...mockUserCase,
       respondentDocuments: [
@@ -349,11 +351,11 @@ describe('DownloadDocumentController', () => {
         forceDownload: '',
         language: DOCUMENT_LANGUAGE.ENGLISH,
       }));
-    controller.download(req, res);
-    expect(downloadDocumentMock).toHaveBeenCalled;
-    expect(res.end).toHaveBeenCalled;
+    await controller.download(req, res);
+    expect(downloadDocumentMock).toHaveBeenCalled();
+    expect(res.end).toHaveBeenCalled();
   });
-  test('should download correct document c1a-response-document English', () => {
+  test('should download the C1A response document in English', async () => {
     req.session.userCase = {
       ...mockUserCase,
       respondentDocuments: [
@@ -389,11 +391,11 @@ describe('DownloadDocumentController', () => {
         forceDownload: '',
         language: DOCUMENT_LANGUAGE.ENGLISH,
       }));
-    controller.download(req, res);
-    expect(downloadDocumentMock).toHaveBeenCalled;
-    expect(res.end).toHaveBeenCalled;
+    await controller.download(req, res);
+    expect(downloadDocumentMock).toHaveBeenCalled();
+    expect(res.end).toHaveBeenCalled();
   });
-  test('should download correct document c1a-response-document welsh', () => {
+  test('should download the C1A response document in Welsh', async () => {
     req.session.userCase = {
       ...mockUserCase,
       respondentDocuments: [
@@ -429,13 +431,17 @@ describe('DownloadDocumentController', () => {
         forceDownload: '',
         language: DOCUMENT_LANGUAGE.WELSH,
       }));
-    controller.download(req, res);
-    expect(downloadDocumentMock).toHaveBeenCalled;
-    expect(res.end).toHaveBeenCalled;
+    await controller.download(req, res);
+    expect(downloadDocumentMock).toHaveBeenCalled();
+    expect(res.end).toHaveBeenCalled();
   });
 
   describe('content-type header handling', () => {
     beforeEach(() => {
+      req.session.userCase = {
+        ...mockUserCase,
+        finalDocument: { document_url: 'documents/123', document_filename: 'test_file.pdf' },
+      };
       req.params = {
         documentId: '123',
         documentName: 'test_file.pdf',

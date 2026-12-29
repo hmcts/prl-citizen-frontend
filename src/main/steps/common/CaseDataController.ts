@@ -96,6 +96,9 @@ export default class CaseDataController {
         hasC100ApplicationBeenCompleted: caseData?.c100RebuildReturnUrl?.includes('validApplication=true') ?? false,
       };
 
+      req.session.c100DraftEditor = caseData.caseId
+        ? { caseId: caseData.caseId, userId: req.session.user.id }
+        : undefined;
       req.session.userCase = caseData;
       req.session.save(() => {
         res.redirect(applyParms(PARTY_TASKLIST, { partyType: PartyType.APPLICANT }));

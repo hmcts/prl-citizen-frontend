@@ -28,6 +28,8 @@ export interface AppSession extends Session {
   paymentError: PaymentError;
   user: UserDetails;
   userCase: CaseWithId;
+  c100DraftEditor?: { caseId: string; userId: string };
+  c8Upload?: { caseId: string; userId: string; documentUrl: string };
   userCaseList: CaseWithId[];
   eligibility: Eligibility;
   lang: string | undefined;
