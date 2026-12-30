@@ -112,7 +112,7 @@
     "@babel/preset-env": "7.29.20",
     "@babel/preset-typescript": "7.29.17",
     "@eslint/js": "10.0.1",
-    "@pact-foundation/pact": "17.1.4",
+    "@pact-foundation/pact": "17.1.6",
     "@types/jest": "30.0.0",
     "@types/luxon": "3.7.6",
     "@types/multer": "2.3.0",
