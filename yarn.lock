@@ -9575,10 +9575,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"negotiator@npm:0.6.4":
-  version: 0.6.4
-  resolution: "negotiator@npm:0.6.4"
-  checksum: 10c0/3e677139c7fb7628a6f36335bf11a885a62c21d5390204590a1a214a5631fcbe5ea74ef6a610b60afe84b4d975cbe0566a23f20ee17c77c73e74b80032108dea
+"negotiator@npm:0.6.5":
+  version: 0.6.5
+  resolution: "negotiator@npm:0.6.5"
+  checksum: 10c0/4d389eda477725b6dd30b4fc3b680364edc106642dc95cac95e66efc5022d62c7b23fd6a6bcd9e8a45f3cf1c94587cc2107c5d085100fdcf173f7b35c5b4731b
   languageName: node
   linkType: hard
 
@@ -10509,7 +10509,7 @@ __metadata:
     luxon: "npm:3.7.2"
     mini-css-extract-plugin: "npm:2.10.2"
     moment: "npm:2.31.0"
-    negotiator: "npm:0.6.4"
+    negotiator: "npm:0.6.5"
     node-emoji: "npm:2.2.0"
     nodemon: "npm:2.0.22"
     npm-run-all2: "npm:5.0.2"
