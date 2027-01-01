@@ -9794,9 +9794,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nunjucks@npm:3.2.4":
-  version: 3.2.4
-  resolution: "nunjucks@npm:3.2.4"
+"nunjucks@npm:3.2.5":
+  version: 3.2.5
+  resolution: "nunjucks@npm:3.2.5"
   dependencies:
     a-sync-waterfall: "npm:^1.0.0"
     asap: "npm:^2.0.3"
@@ -9808,7 +9808,7 @@ __metadata:
       optional: true
   bin:
     nunjucks-precompile: bin/precompile
-  checksum: 10c0/7fe5197559b7c09972c79e2a86f9c093459b9075bc9b41134cd2bc599ae93567b53bd09d472a748edc736192d9ccd2998aa8c20cfcbe6a3fffd281f91897c888
+  checksum: 10c0/c277e46d1f1314ba630c522b774f9bde2e75769a63880ad6ae323a584b62ee7c48e056a2a1405eeeb8cd102101bd5d78f1e1179a2e905e5f4d18b2588e15117d
   languageName: node
   linkType: hard
 
@@ -10513,7 +10513,7 @@ __metadata:
     node-emoji: "npm:2.2.0"
     nodemon: "npm:2.0.22"
     npm-run-all2: "npm:5.0.2"
-    nunjucks: "npm:3.2.4"
+    nunjucks: "npm:3.2.5"
     otplib: "npm:13.6.0"
     pa11y: "npm:10.0.0"
     pino-std-serializers: "npm:7.1.0"

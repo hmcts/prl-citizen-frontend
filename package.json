@@ -86,7 +86,7 @@
     "luxon": "3.7.2",
     "negotiator": "0.6.4",
     "node-emoji": "2.2.0",
-    "nunjucks": "3.2.4",
+    "nunjucks": "3.2.5",
     "otplib": "13.6.0",
     "pino-std-serializers": "7.1.0",
     "query-string": "9.5.1",
